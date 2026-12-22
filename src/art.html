@@ -1,136 +1,324 @@
 <!DOCTYPE html>
-<html lang="en">
-<link rel="icon" "href="/assets/img/favicon.png">
+<html lang="en" class="page-artwork">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>C. Sai Hallie — Artwork</title>
-<meta name="description" content="Visual artwork, design, and illustration by C. Sai Hallie.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title data-en="C. Sai Hallie — Artwork" data-ja="C. サイ・ハリー — アート">C. Sai Hallie — Artwork</title>
+<meta name="description" content="Artwork by C. Sai Hallie: graphic design, digital illustration and album covers.">
+<meta name="theme-color" content="#d6d1ba">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@300;400;500&family=Share+Tech+Mono&display=swap">
 <link rel="stylesheet" href="/dist/rodin.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="/src/nier.css">
+<script>
+  try { if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("js-intro"); } catch (e) {}
+</script>
 </head>
 <body>
+<canvas id="gl" aria-hidden="true"></canvas>
 
-<!-- ── NAV ─────────────────────────────────────────────────── -->
-<nav class="top">
-  <div class="nav-id"><span class="lbl">ID:</span>CSH-AUDIO-01</div>
-  <ul class="nav-links">
-    <li><a href="/index.html" data-en="Library" data-ja="ライブラリ">Library</a></li>
-    <li><a href="/src/programming.html" data-en="Programming" data-ja="プログラミング">Programming</a></li>
-    <li><a href="/src/art.html" class="current" data-en="Artwork" data-ja="アート">Artwork</a></li>
-    <li><a href="/src/blog.html" data-en="Journal" data-ja="ジャーナル">Journal</a></li>
-    <li><a href="/src/about.html" data-en="Contact" data-ja="コンタクト">Contact</a></li>
-  </ul>
-  <button class="lang-toggle" aria-label="Toggle language" type="button">
-    <span class="lang-option" data-lang="en">EN</span>
-    <span class="lang-sep">/</span>
-    <span class="lang-option" data-lang="ja">日本語</span>
-  </button>
-  <div class="nav-ver">v2.0 // 2025</div>
-</nav>
-
-<!-- ── PAGE HEAD ───────────────────────────────────────────── -->
-<header class="page-head">
-  <div class="container page-head-inner">
-    <div class="page-eyebrow"><span data-en="Sector 03 // Visual Archive" data-ja="セクター 03 // 視覚アーカイブ">Sector 03 // Visual Archive</span></div>
-    <h1 class="page-title scramble"><span class="accent">/</span><span data-en="Artwork" data-ja="アート"> Artwork </span></h1>
-    <div class="page-sub"><span data-en="Design · Illustration · Album Art" data-ja="デザイン · イラスト · アルバムアート">Design · Illustration · Album Art</span></div>
+<div class="wrap">
+  <div class="strip">
+    <span class="who" data-en="C. Sai Hallie // Game Audio" data-ja="C. サイ・ハリー // ゲームオーディオ">C. Sai Hallie // Game Audio</span>
+    <span class="status">
+      <span class="loader" aria-hidden="true"><i style="--s:7px;--d:0s"></i><i style="--s:6px;--d:.1s"></i><i style="--s:5px;--d:.2s"></i><i style="--s:4px;--d:.3s"></i><i style="--s:3px;--d:.4s"></i></span>
+      <span class="online">CSH-AUDIO-01 <span data-en="Online" data-ja="オンライン">Online</span></span>
+      <button class="lang-toggle" id="lang" type="button" aria-label="日本語に切り替える"><span class="lang-option" data-lang="en">EN</span><span class="lang-sep" aria-hidden="true">/</span><span class="lang-option" data-lang="ja">日本語</span></button>
+    </span>
   </div>
-</header>
 
-<main>
-  <div class="container">
+  <div class="tabbar">
+    <div class="tabs-scroll">
+      <nav class="tabs" aria-label="Site sections" data-label-en="Site sections" data-label-ja="サイトメニュー">
+        <span class="hint-key" aria-hidden="true">Q</span>
+        <a class="tab" style="--i:0" href="/index.html"><span class="ic"></span><span data-en="Library" data-ja="ライブラリ">Library</span></a>
+        <a class="tab" style="--i:1" href="/src/programming.html"><span class="ic"></span><span data-en="Programming" data-ja="プログラミング">Programming</span></a>
+        <a class="tab" style="--i:2" href="/src/art.html" aria-current="page"><span class="ic"></span><span data-en="Artwork" data-ja="アート">Artwork</span></a>
+        <a class="tab" style="--i:3" href="/src/blog.html"><span class="ic"></span><span data-en="Journal" data-ja="ジャーナル">Journal</span></a>
+        <a class="tab" style="--i:4" href="/src/about.html"><span class="ic"></span><span data-en="Contact" data-ja="コンタクト">Contact</span></a>
+        <span class="hint-key" aria-hidden="true">E</span>
+      </nav>
+    </div>
+    <div class="rule" aria-hidden="true"></div>
+  </div>
 
-    <p class="reveal" style="max-width:640px;color:var(--muted);margin:2rem 0 0;font-size:0.92rem;line-height:1.8;border-left:2px solid var(--gold-dim);padding-left:1.1rem;">
-      Visual work spanning graphic design, digital illustration, and album covers.
-      A parallel practice to the audio work — same instincts, different medium.
-    </p>
+  <div class="title-row">
+    <h1 class="scramble" style="--fit:6.4" data-en="ARTWORK" data-ja="アート">ARTWORK</h1>
+    <span class="sub scramble" data-en="-Visual Archive" data-ja="-ビジュアルアーカイブ">-Visual Archive</span>
+  </div>
 
-    <div class="gallery reveal">
-      <div class="gal-item">
-        <img src="/assets/img/artwork/hello.png" alt="hello" loading="lazy">
-        <div class="gal-caption">___009</div>
+  <div class="main">
+    <div class="left">
+      <div class="menu">
+        <div class="cursor" id="cursor" aria-hidden="true">
+          <svg viewBox="0 0 34 16"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 4h8M0 12h8M24 8h6"/><path d="M8 1.5v13L24 8z" style="fill:var(--paper-hi)"/><path d="M10.2 4h3M10.2 12h3M11.7 10.5v3"/></g><circle cx="31.5" cy="8" r="2.2" style="fill:var(--accent)"/></svg>
+        </div>
+        <ul class="list" id="list" aria-label="Artwork" data-label-en="Artwork" data-label-ja="アート作品"></ul>
       </div>
-      <div class="gal-item">
-        <img src="/assets/img/artwork/tee-design-2.png" alt="Tee design" loading="lazy">
-        <div class="gal-caption">___08</div>
-      </div>
-      <div class="gal-item">
-        <img src="/assets/img/artwork/Untitled-1.jpg" alt="Untitled" loading="lazy">
-        <div class="gal-caption">___007</div>
-      </div>
-      <div class="gal-item">
-        <img src="/assets/img/artwork/PART3!.png" alt="Part 3" loading="lazy">
-        <div class="gal-caption">PART 3</div>
-      </div>
-      <div class="gal-item">
-        <img src="/assets/img/artwork/PART2!.png" alt="Part 2" loading="lazy">
-        <div class="gal-caption">PART 2</div>
-      </div>
-      <div class="gal-item">
-        <img src="/assets/img/artwork/lol.jpg" alt="lol" loading="lazy">
-        <div class="gal-caption">___005</div>
-      </div>
-      <div class="gal-item">
-        <img src="/assets/img/artwork/lol-new-art.png" alt="lol new" loading="lazy">
-        <div class="gal-caption">___004T</div>
-      </div>
-      <div class="gal-item">
-        <img src="/assets/img/artwork/databreach offical.png" alt="Data Breach" loading="lazy">
-        <div class="gal-caption">DATA BREACH</div>
-      </div>
-      <div class="gal-item">
-        <img src="/assets/img/artwork/coolrercybeor2.png" alt="Cybeor 2" loading="lazy">
-        <div class="gal-caption">___003</div>
-      </div>
-      <div class="gal-item">
-        <img src="/assets/img/artwork/3A (1).gif" alt="3A" loading="lazy">
-        <div class="gal-caption">3A</div>
-      </div>
-      <div class="gal-item">
-        <img src="/assets/img/artwork/coolrercybeor.png" alt="Cybeor" loading="lazy">
-        <div class="gal-caption">__002</div>
-      </div>
-      <div class="gal-item">
-        <img src="/assets/img/artwork/3A-(3).png" alt="3A 3" loading="lazy">
-        <div class="gal-caption">3A // 03</div>
-      </div>
-      <div class="gal-item">
-        <img src="/assets/img/artwork/Tee-Design-1.png" alt="Tee 1" loading="lazy">
-        <div class="gal-caption">__001</div>
-      </div>
-      <div class="gal-item">
-        <img src="/assets/img/artwork/lichen.png" alt="Lichen" loading="lazy">
-        <div class="gal-caption">LICHEN</div>
+      <div class="objective">
+        <span class="where">saihallie.com</span>
+        <span class="goal"><em data-en="[ Every step forward is one towards progress ] - #3A" data-ja="[ 一歩一歩が、前進への一歩 ] - #3A">[ Every step forward is one towards progress ] - #3A</em></span>
+        <p data-en="Graphic design, digital illustration and album covers. A parallel practice to the audio work." data-ja="グラフィックデザイン、デジタルイラスト、アルバムカバー。音の仕事と並行する、もうひとつの表現。">Graphic design, digital illustration and album covers. A parallel practice to the audio work.</p>
+        <div class="links">
+          <a class="btn" href="https://instagram.com/saiweekend" target="_blank" rel="noopener">Instagram</a>
+          <a class="btn" href="/src/about.html" data-en="Contact" data-ja="コンタクト">Contact</a>
+        </div>
       </div>
     </div>
 
-  </div>
-</main>
-
-<!-- ── FOOTER ──────────────────────────────────────────────── -->
-<footer class="main">
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <div class="footer-quote">「Every step forward is one towards progress.」 #3A</div>
-      <div class="footer-note"><span data-en="C. SAI HALLIE // AUDIO DESIGNER" data-ja="C. サイ・ハリー // オーディオデザイナー">C. SAI HALLIE // AUDIO DESIGNER</span></div>
+    <div class="right">
+      <section class="panel" aria-live="polite">
+        <span class="net" id="pNet" aria-hidden="true">NET 009</span>
+        <div class="panel-head">
+          <h2 id="pTitle">___009</h2>
+          <span class="kind" id="pKind">IMAGE · PNG</span>
+        </div>
+        <div class="stage" id="stage"></div>
+      </section>
+      <svg class="schem" viewBox="0 0 520 190" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M20 58h34l4-6 6 12 6-12 6 12 6-12 4 6h40"/>
+          <path d="M20 112h34l4-6 6 12 6-12 6 12 6-12 4 6h40"/>
+          <path d="M126 46v100l70-50z"/>
+          <path d="M196 96h40M236 96v-70H104l4-6 6 12 6-12 6 12 6-12 4 6"/>
+          <path d="M116 26v32h10"/>
+          <path d="M100 112v34m-10 0h20m-15 5h10m-5 5h0"/>
+          <path d="M236 96h90v-48h40M326 96h40M326 96v48h40"/>
+          <rect x="370" y="30" width="54" height="138" rx="2"/>
+          <path d="M370 48h-4M370 96h-4M370 144h-4"/>
+        </g>
+        <g fill="currentColor">
+          <circle cx="236" cy="96" r="2.6"/><circle cx="326" cy="96" r="2.6"/><circle cx="20" cy="58" r="2.4"/><circle cx="20" cy="112" r="2.4"/>
+          <circle cx="386" cy="48" r="3" fill="none" stroke="currentColor"/><circle cx="408" cy="48" r="3" fill="none" stroke="currentColor"/>
+          <circle cx="386" cy="72" r="3" fill="none" stroke="currentColor"/><circle cx="408" cy="72" r="3" fill="none" stroke="currentColor"/>
+          <circle cx="386" cy="96" r="3" fill="none" stroke="currentColor"/><circle cx="408" cy="96" r="3" fill="none" stroke="currentColor"/>
+          <circle cx="386" cy="120" r="3" fill="none" stroke="currentColor"/><circle cx="408" cy="120" r="3" fill="none" stroke="currentColor"/>
+          <circle cx="386" cy="144" r="3" fill="none" stroke="currentColor"/><circle cx="408" cy="144" r="3" fill="none" stroke="currentColor"/>
+          <text x="20" y="50">AUDIO_IN L</text><text x="20" y="104">AUDIO_IN R</text>
+          <text x="133" y="71">−</text><text x="133" y="126">+</text><text x="150" y="20">FB 10K</text>
+          <text x="244" y="90">MIX_OUT</text><text x="397" y="22" text-anchor="middle">SKILLS</text><text x="397" y="182" text-anchor="middle">J1</text>
+          <text x="430" y="51">WWISE</text><text x="430" y="75">FMOD</text><text x="430" y="99">UE5</text><text x="430" y="123">C++</text><text x="430" y="147">C#</text>
+          <text x="330" y="44">SQL</text><text x="330" y="140">PYTHON</text>
+        </g>
+      </svg>
     </div>
-    <div>
-      <div class="footer-nav-lbl"><span data-en="Navigate" data-ja="ナビゲート">Navigate</span></div>
-      <ul class="footer-nav">
-        <li><a href="/index.html"><span>Library</span></a></li>
-        <li><a href="/src/programming.html"><span>Programming</span></a></li>
-        <li><a href="/src/blog.html"><span>Journal</span></a></li>
-        <li><a href="/src/about.html"><span>Contact</span></a></li>
+  </div>
+
+  <div class="help">
+    <div class="rule" aria-hidden="true"></div>
+    <div class="help-row">
+      <span class="desc" id="desc">___009 — from the visual archive. Design, illustration and album art.</span>
+      <span class="keys" aria-hidden="true">
+        <span><kbd>↑↓</kbd><span data-en="Select" data-ja="選択">Select</span></span>
+        <span><kbd>Enter</kbd><span data-en="View" data-ja="表示">View</span></span>
+        <span><kbd>Q</kbd><kbd>E</kbd><span data-en="Switch tab" data-ja="タブ切替">Switch tab</span></span>
+      </span>
+    </div>
+  </div>
+</div>
+
+<footer class="foot">
+  <div class="rule" aria-hidden="true"></div>
+  <div class="foot-row">
+    <div class="foot-brand">
+      <span class="foot-name scramble" data-en="C. Sai Hallie // Game Audio" data-ja="C. サイ・ハリー // ゲームオーディオ">C. Sai Hallie // Game Audio</span>
+      <span class="foot-note scramble" data-en="Music · Sound design · Wwise · FMOD · C++" data-ja="音楽 · サウンドデザイン · Wwise · FMOD · C++">Music · Sound design · Wwise · FMOD · C++</span>
+    </div>
+    <nav class="foot-nav" aria-label="Footer" data-label-en="Footer" data-label-ja="フッター">
+      <span class="foot-h" data-en="Navigate" data-ja="ナビゲート">Navigate</span>
+      <ul>
+        <li><a href="/index.html"><span data-en="Library" data-ja="ライブラリ">Library</span></a></li>
+        <li><a href="/src/programming.html"><span data-en="Programming" data-ja="プログラミング">Programming</span></a></li>
+        <li><a href="/src/art.html"><span data-en="Artwork" data-ja="アート">Artwork</span></a></li>
+        <li><a href="/src/blog.html"><span data-en="Journal" data-ja="ジャーナル">Journal</span></a></li>
+        <li><a href="/src/about.html"><span data-en="Contact" data-ja="コンタクト">Contact</span></a></li>
+      </ul>
+    </nav>
+    <div class="foot-social">
+      <span class="foot-h" data-en="Elsewhere" data-ja="リンク">Elsewhere</span>
+      <ul>
+        <li><a href="https://github.com/saiweekend" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/c-sai-hallie-1a1425195/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://on.soundcloud.com/dwBfF8ncvJ6WsNzp7" target="_blank" rel="noopener">SoundCloud</a></li>
+        <li><a href="https://instagram.com/saiweekend" target="_blank" rel="noopener">Instagram</a></li>
       </ul>
     </div>
   </div>
-  <div class="footer-bottom">
-    <div>UNIT <span class="lbl">CSH-AUDIO-01</span> // <span class="lbl">2025</span></div>
-    <div>SAIHALLIE.COM</div>
+  <div class="foot-bottom">
+    <span class="scramble" data-en="Unit CSH-AUDIO-01 // 2026" data-ja="ユニット CSH-AUDIO-01 // 2026">Unit CSH-AUDIO-01 // 2026</span>
+    <span class="scramble">saihallie.com</span>
   </div>
 </footer>
 
-<script src="/src/main.js"></script>
+<script>
+window.NIER_PAGE = {
+  intro: false,
+  entries: [
+ {
+  "title": "___009",
+  "year": "14",
+  "net": "009",
+  "kind": "IMAGE · PNG",
+  "kindJa": "画像 · PNG",
+  "desc": "___009 — from the visual archive. Design, illustration and album art.",
+  "descJa": "ビジュアルアーカイブより「___009」。デザイン、イラスト、アルバムアート。",
+  "src": "/assets/img/artwork/web/hello.jpg",
+  "full": "/assets/img/artwork/hello.png"
+ },
+ {
+  "title": "___08",
+  "year": "13",
+  "net": "08",
+  "kind": "IMAGE · PNG",
+  "kindJa": "画像 · PNG",
+  "desc": "___08 — from the visual archive. Design, illustration and album art.",
+  "descJa": "ビジュアルアーカイブより「___08」。デザイン、イラスト、アルバムアート。",
+  "src": "/assets/img/artwork/web/tee-design-2.jpg",
+  "full": "/assets/img/artwork/tee-design-2.png"
+ },
+ {
+  "title": "___007",
+  "year": "12",
+  "net": "007",
+  "kind": "IMAGE · JPG",
+  "kindJa": "画像 · JPG",
+  "desc": "___007 — from the visual archive. Design, illustration and album art.",
+  "descJa": "ビジュアルアーカイブより「___007」。デザイン、イラスト、アルバムアート。",
+  "src": "/assets/img/artwork/web/Untitled-1.jpg",
+  "full": "/assets/img/artwork/Untitled-1.jpg"
+ },
+ {
+  "title": "PART 3",
+  "year": "11",
+  "net": "PART_3",
+  "kind": "IMAGE · PNG",
+  "kindJa": "画像 · PNG",
+  "desc": "PART 3 — from the visual archive. Design, illustration and album art.",
+  "descJa": "ビジュアルアーカイブより「PART 3」。デザイン、イラスト、アルバムアート。",
+  "src": "/assets/img/artwork/web/PART3.jpg",
+  "full": "/assets/img/artwork/PART3%21.png"
+ },
+ {
+  "title": "PART 2",
+  "year": "10",
+  "net": "PART_2",
+  "kind": "IMAGE · PNG",
+  "kindJa": "画像 · PNG",
+  "desc": "PART 2 — from the visual archive. Design, illustration and album art.",
+  "descJa": "ビジュアルアーカイブより「PART 2」。デザイン、イラスト、アルバムアート。",
+  "src": "/assets/img/artwork/web/PART2.jpg",
+  "full": "/assets/img/artwork/PART2%21.png"
+ },
+ {
+  "title": "___005",
+  "year": "09",
+  "net": "005",
+  "kind": "IMAGE · JPG",
+  "kindJa": "画像 · JPG",
+  "desc": "___005 — from the visual archive. Design, illustration and album art.",
+  "descJa": "ビジュアルアーカイブより「___005」。デザイン、イラスト、アルバムアート。",
+  "src": "/assets/img/artwork/web/lol.jpg",
+  "full": "/assets/img/artwork/lol.jpg"
+ },
+ {
+  "title": "___004T",
+  "year": "08",
+  "net": "004T",
+  "kind": "IMAGE · PNG",
+  "kindJa": "画像 · PNG",
+  "desc": "___004T — from the visual archive. Design, illustration and album art.",
+  "descJa": "ビジュアルアーカイブより「___004T」。デザイン、イラスト、アルバムアート。",
+  "src": "/assets/img/artwork/web/lol-new-art.jpg",
+  "full": "/assets/img/artwork/lol-new-art.png"
+ },
+ {
+  "title": "DATA BREACH",
+  "year": "07",
+  "net": "DATA_BREACH",
+  "kind": "IMAGE · PNG",
+  "kindJa": "画像 · PNG",
+  "desc": "DATA BREACH — from the visual archive. Design, illustration and album art.",
+  "descJa": "ビジュアルアーカイブより「DATA BREACH」。デザイン、イラスト、アルバムアート。",
+  "src": "/assets/img/artwork/web/databreach-offical.jpg",
+  "full": "/assets/img/artwork/databreach%20offical.png"
+ },
+ {
+  "title": "___003",
+  "year": "06",
+  "net": "003",
+  "kind": "IMAGE · PNG",
+  "kindJa": "画像 · PNG",
+  "desc": "___003 — from the visual archive. Design, illustration and album art.",
+  "descJa": "ビジュアルアーカイブより「___003」。デザイン、イラスト、アルバムアート。",
+  "src": "/assets/img/artwork/web/coolrercybeor2.jpg",
+  "full": "/assets/img/artwork/coolrercybeor2.png"
+ },
+ {
+  "title": "3A",
+  "year": "05",
+  "net": "3A",
+  "kind": "ANIMATION · GIF",
+  "kindJa": "アニメーション · GIF",
+  "desc": "3A — from the visual archive. Design, illustration and album art.",
+  "descJa": "ビジュアルアーカイブより「3A」。デザイン、イラスト、アルバムアート。",
+  "src": "/assets/img/artwork/3A%20(1).gif",
+  "full": "/assets/img/artwork/3A%20(1).gif"
+ },
+ {
+  "title": "__002",
+  "year": "04",
+  "net": "002",
+  "kind": "IMAGE · PNG",
+  "kindJa": "画像 · PNG",
+  "desc": "__002 — from the visual archive. Design, illustration and album art.",
+  "descJa": "ビジュアルアーカイブより「__002」。デザイン、イラスト、アルバムアート。",
+  "src": "/assets/img/artwork/web/coolrercybeor.jpg",
+  "full": "/assets/img/artwork/coolrercybeor.png"
+ },
+ {
+  "title": "3A // 03",
+  "year": "03",
+  "net": "3A_03",
+  "kind": "IMAGE · PNG",
+  "kindJa": "画像 · PNG",
+  "desc": "3A // 03 — from the visual archive. Design, illustration and album art.",
+  "descJa": "ビジュアルアーカイブより「3A // 03」。デザイン、イラスト、アルバムアート。",
+  "src": "/assets/img/artwork/web/3A-3.jpg",
+  "full": "/assets/img/artwork/3A-(3).png"
+ },
+ {
+  "title": "__001",
+  "year": "02",
+  "net": "001",
+  "kind": "IMAGE · PNG",
+  "kindJa": "画像 · PNG",
+  "desc": "__001 — from the visual archive. Design, illustration and album art.",
+  "descJa": "ビジュアルアーカイブより「__001」。デザイン、イラスト、アルバムアート。",
+  "src": "/assets/img/artwork/web/Tee-Design-1.jpg",
+  "full": "/assets/img/artwork/Tee-Design-1.png"
+ },
+ {
+  "title": "LICHEN",
+  "year": "01",
+  "net": "LICHEN",
+  "kind": "IMAGE · PNG",
+  "kindJa": "画像 · PNG",
+  "desc": "LICHEN — from the visual archive. Design, illustration and album art.",
+  "descJa": "ビジュアルアーカイブより「LICHEN」。デザイン、イラスト、アルバムアート。",
+  "src": "/assets/img/artwork/web/lichen.jpg",
+  "full": "/assets/img/artwork/lichen.png"
+ }
+],
+  stage(e, { T, esc }) {
+    return `<figure class="art-view"><a href="${esc(e.full)}" target="_blank" rel="noopener" aria-label="${esc(T("Open full size", "原寸で開く"))}"><img src="${esc(e.src)}" alt="${esc(e.title)}"></a>` +
+      `<figcaption><span>${esc(e.title)}</span><a class="btn" href="${esc(e.full)}" target="_blank" rel="noopener">${T("Full size", "原寸で開く")} ↗</a></figcaption></figure>`;
+  },
+};
+</script>
+<script src="/src/nier.js"></script>
 </body>
 </html>

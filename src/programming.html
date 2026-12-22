@@ -1,277 +1,577 @@
 <!DOCTYPE html>
-<html lang="en">
-<link rel="icon" "href="/assets/img/favicon.png">
+<html lang="en" class="page-programming">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>C. Sai Hallie — Programming</title>
-<meta name="description" content="Audio systems, Wwise implementations, and game programming projects.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title data-en="C. Sai Hallie — Programming" data-ja="C. サイ・ハリー — プログラミング">C. Sai Hallie — Programming</title>
+<meta name="description" content="Programming projects by C. Sai Hallie: frontend apps, data tools and game audio systems.">
+<meta name="theme-color" content="#d6d1ba">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@300;400;500&family=Share+Tech+Mono&display=swap">
 <link rel="stylesheet" href="/dist/rodin.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="/src/nier.css">
+<script>
+  try { if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("js-intro"); } catch (e) {}
+</script>
 </head>
 <body>
+<canvas id="gl" aria-hidden="true"></canvas>
 
-<!-- ── NAV ─────────────────────────────────────────────────── -->
-<nav class="top">
-  <div class="nav-id"><span class="lbl">ID:</span>CSH-AUDIO-01</div>
-  <ul class="nav-links">
-    <li><a href="/index.html" data-en="Library" data-ja="ライブラリ">Library</a></li>
-    <li><a href="programming.html" class="current" data-en="Programming" data-ja="プログラミング">Programming</a></li>
-    <li><a href="art.html" data-en="Artwork" data-ja="アート">Artwork</a></li>
-    <li><a href="blog.html" data-en="Journal" data-ja="ジャーナル">Journal</a></li>
-    <li><a href="about.html" data-en="Contact" data-ja="コンタクト">Contact</a></li>
-  </ul>
-  <button class="lang-toggle" aria-label="Toggle language" type="button">
-    <span class="lang-option" data-lang="en">EN</span>
-    <span class="lang-sep">/</span>
-    <span class="lang-option" data-lang="ja">日本語</span>
-  </button>
-  <div class="nav-ver">v2.0 // 2025</div>
-</nav>
-
-<!-- ── PAGE HEAD ───────────────────────────────────────────── -->
-<header class="page-head">
-  <div class="container page-head-inner">
-    <div class="page-eyebrow"><span data-en="Sector 02 // Audio Systems & Development" data-ja="セクター 02 // 音響システム & 開発">Sector 02 // Audio Systems &amp; Development</span></div>
-    <h1 class="page-title scramble"><span class="accent">/</span><span data-en="Programming" data-ja="プログラミング"> Programming </span></h1>
-    <div class="page-sub"><span data-en="Wwise · FMOD · C++ · Unreal Engine" data-ja="Wwise · FMOD · C++ · Unreal Engine">Wwise · FMOD · C++ · Unreal Engine</span></div>
+<div class="wrap">
+  <div class="strip">
+    <span class="who" data-en="C. Sai Hallie // Game Audio" data-ja="C. サイ・ハリー // ゲームオーディオ">C. Sai Hallie // Game Audio</span>
+    <span class="status">
+      <span class="loader" aria-hidden="true"><i style="--s:7px;--d:0s"></i><i style="--s:6px;--d:.1s"></i><i style="--s:5px;--d:.2s"></i><i style="--s:4px;--d:.3s"></i><i style="--s:3px;--d:.4s"></i></span>
+      <span class="online">CSH-AUDIO-01 <span data-en="Online" data-ja="オンライン">Online</span></span>
+      <button class="lang-toggle" id="lang" type="button" aria-label="日本語に切り替える"><span class="lang-option" data-lang="en">EN</span><span class="lang-sep" aria-hidden="true">/</span><span class="lang-option" data-lang="ja">日本語</span></button>
+    </span>
   </div>
-</header>
 
-<main>
-  <div class="container">
+  <div class="tabbar">
+    <div class="tabs-scroll">
+      <nav class="tabs" aria-label="Site sections" data-label-en="Site sections" data-label-ja="サイトメニュー">
+        <span class="hint-key" aria-hidden="true">Q</span>
+        <a class="tab" style="--i:0" href="/index.html"><span class="ic"></span><span data-en="Library" data-ja="ライブラリ">Library</span></a>
+        <a class="tab" style="--i:1" href="/src/programming.html" aria-current="page"><span class="ic"></span><span data-en="Programming" data-ja="プログラミング">Programming</span></a>
+        <a class="tab" style="--i:2" href="/src/art.html"><span class="ic"></span><span data-en="Artwork" data-ja="アート">Artwork</span></a>
+        <a class="tab" style="--i:3" href="/src/blog.html"><span class="ic"></span><span data-en="Journal" data-ja="ジャーナル">Journal</span></a>
+        <a class="tab" style="--i:4" href="/src/about.html"><span class="ic"></span><span data-en="Contact" data-ja="コンタクト">Contact</span></a>
+        <span class="hint-key" aria-hidden="true">E</span>
+      </nav>
+    </div>
+    <div class="rule" aria-hidden="true"></div>
+  </div>
 
-    <p class="reveal" style="max-width:640px;color:var(--muted);margin:2rem 0 0;font-size:0.92rem;line-height:1.8;border-left:2px solid var(--gold-dim);padding-left:1.1rem;">
-      Selected audio-system and game programming projects. From adaptive Wwise integrations
-      to interactive narrative systems — each project is a study in how sound and code shape
-      what a player feels.
-    </p>
+  <div class="title-row">
+    <h1 class="scramble" style="--fit:10.6" data-en="PROGRAMMING" data-ja="プログラミング">PROGRAMMING</h1>
+    <span class="sub scramble" data-en="-Systems Log" data-ja="-システムログ">-Systems Log</span>
+  </div>
 
-   <div class="blog-list reveal">
-
-      <!-- ═════ PULSEBOARD · LIVE PROJECT ═════ -->
-      <article class="blog-post proj-featured">
-        <div class="corner tl"></div>
-        <div class="blog-head">
-          <span class="blog-num">// 06</span>
-          <span class="blog-title">PULSEBOARD &middot; LIVE MONITORING</span>
-          <span class="blog-date proj-badge-live">&#9679; LIVE</span>
-          <span class="blog-toggle">+</span>
+  <div class="main">
+    <div class="left">
+      <div class="menu">
+        <div class="cursor" id="cursor" aria-hidden="true">
+          <svg viewBox="0 0 34 16"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 4h8M0 12h8M24 8h6"/><path d="M8 1.5v13L24 8z" style="fill:var(--paper-hi)"/><path d="M10.2 4h3M10.2 12h3M11.7 10.5v3"/></g><circle cx="31.5" cy="8" r="2.2" style="fill:var(--accent)"/></svg>
         </div>
-        <div class="blog-body">
-          <div class="blog-body-inner">
-            <div class="blog-img">
-              <img src="/assets/img/programming/pulseboard-card.svg" alt="PulseBoard" loading="lazy" onerror="this.parentElement.innerHTML='<div class=&quot;blog-img-placeholder&quot;>PULSEBOARD</div>'">
-            </div>
-            <div class="blog-text">
-              <p>
-                A live transaction-monitoring dashboard built to demonstrate frontend performance
-                work directly instead of just claiming it. The feed table is virtualized so a
-                few-thousand-row feed never costs more than what's on screen, the chart bundle is
-                code-split and loaded on demand, and a Web Worker handles the rolling aggregation
-                off the main thread. A panel on the dashboard shows the page's own live Core Web
-                Vitals &mdash; the same numbers a RUM tool like New Relic Browser reports.
-              </p>
-              <p>
-                <strong>Stack:</strong> React 18 &middot; TypeScript &middot; react-window &middot; Express &middot; WebSocket<br>
-                <strong>Core mechanic:</strong> virtualized rendering, code-split charts, Web Worker aggregation, live Web Vitals
-              </p>
-              <p>The fraud rule that flags a burst:</p>
-              <pre class="proj-code" data-lang="TS">// 3+ transactions from the same user inside 60s
-const recent = history.filter(t =>
-  t.userId === tx.userId && tx.timestamp - t.timestamp &lt;= 60_000
-);
-const flagged = recent.length >= 3 || tx.amountMinor > 300_000;</pre>
-              <div class="proj-actions">
-                <a class="btn primary" href="/src/pulseboard-demo/index.html" target="_blank" rel="noopener"><span>&#9656; Open Live Demo</span></a>
-                <a class="btn" href="https://github.com/saiweekend/PulseBoard" target="_blank" rel="noopener"><span>&#9671; View Source</span></a>
-              </div>
-              <div class="blog-sig">エンドオブソロウ | Signed 33xo.</div>
-            </div>
-          </div>
+        <ul class="list" id="list" aria-label="Programming projects" data-label-en="Programming projects" data-label-ja="プログラミング作品"></ul>
+      </div>
+      <div class="objective">
+        <span class="where">saihallie.com</span>
+        <span class="goal"><em data-en="[ Every step forward is one towards progress ] - #3A" data-ja="[ 一歩一歩が、前進への一歩 ] - #3A">[ Every step forward is one towards progress ] - #3A</em></span>
+        <p data-en="Frontend · Audio systems · Tools. TypeScript, React, Vue, C++, Python, SQL." data-ja="フロントエンド · オーディオシステム · ツール。TypeScript、React、Vue、C++、Python、SQL。">Frontend · Audio systems · Tools. TypeScript, React, Vue, C++, Python, SQL.</p>
+        <div class="links">
+          <a class="btn" href="https://github.com/saiweekend" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="/assets/pdf/Sai_Hallie_Resume.pdf" target="_blank" rel="noopener" data-en="Resume" data-ja="履歴書">Resume</a>
         </div>
-      </article>
-
-      <!-- ═════ PAYFLOW · LIVE PROJECT ═════ -->
-      <article class="blog-post proj-featured">
-        <div class="blog-head">
-          <span class="blog-num">// 05</span>
-          <span class="blog-title">PAYFLOW &middot; P2P PAYMENTS</span>
-          <span class="blog-date proj-badge-live">&#9679; LIVE</span>
-          <span class="blog-toggle">+</span>
-        </div>
-        <div class="blog-body">
-          <div class="blog-body-inner">
-            <div class="blog-img">
-              <img src="/assets/img/programming/payflow-card.svg" alt="PayFlow" loading="lazy" onerror="this.parentElement.innerHTML='<div class=&quot;blog-img-placeholder&quot;>PAYFLOW</div>'">
-            </div>
-            <div class="blog-text">
-              <p>
-                A P2P and QR-payments app built around one idea: a payments product can't survive
-                a naive retry. Every transfer requires an idempotency key, so a request that times
-                out and gets retried replays the original result instead of moving money twice.
-                Auth tokens never touch localStorage, and every field on the transfer DTO is
-                whitelisted server-side rather than silently passed through.
-              </p>
-              <p>
-                <strong>Stack:</strong> Vue 3 &middot; TypeScript &middot; Pinia &middot; NestJS &middot; Passport JWT<br>
-                <strong>Core mechanic:</strong> idempotency-key transfers, integer-yen math, hand-rolled virtual scrolling
-              </p>
-              <p>The retry path that actually matters:</p>
-              <pre class="proj-code" data-lang="TS">// Second attempt, same Idempotency-Key header
-const cached = store.get(idempotencyKey);
-if (cached) return cached;          // replay &mdash; balance untouched
-
-const result = transfer(sender, recipient, amountMinor);
-store.save(idempotencyKey, result); // first time only
-return result;</pre>
-              <div class="proj-actions">
-                <a class="btn primary" href="/src/payflow-demo/index.html" target="_blank" rel="noopener"><span>&#9656; Open Live Demo</span></a>
-                <a class="btn" href="https://github.com/saiweekend/PayFlow" target="_blank" rel="noopener"><span>&#9671; View Source</span></a>
-              </div>
-              <div class="blog-sig">エンドオブソロウ | Signed 33xo.</div>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- ═════ MUSIC LIBRARY SQL · LIVE PROJECT ═════ -->
-      <article class="blog-post proj-featured">
-        <div class="blog-head">
-          <span class="blog-num">// 04</span>
-          <span class="blog-title">MUSIC LIBRARY &middot; SQL</span>
-          <span class="blog-date proj-badge-live">● LIVE</span>
-          <span class="blog-toggle">+</span>
-        </div>
-        <div class="blog-body">
-          <div class="blog-body-inner">
-            <div class="blog-img">
-              <img src="/assets/img/programming/sql-library.svg" alt="Music Library SQL" loading="lazy" onerror="this.parentElement.innerHTML='<div class=&quot;blog-img-placeholder&quot;>MUSIC LIBRARY SQL</div>'">
-            </div>
-            <div class="blog-text">
-              <p>
-                A normalized SQLite catalog of my Spotify Liked Songs.
-                Full ETL pipeline, analytical Jupyter notebook,
-                and an in-browser SQL terminal running SQLite via WebAssembly.
-                Doubles as a sound-design reference &mdash; query for tempo, key, and genre
-                to find candidate tracks for whatever I'm scoring.
-              </p>
-              <p>
-                <strong>Stack:</strong> SQLite &middot; Python &middot; Spotify Web API &middot; sql.js (WASM)<br>
-                <strong>Schema:</strong> 10 tables in 3NF, 7 indexes, 2 convenience views
-              </p>
-              <p>The query I actually use:</p>
-              <pre class="proj-code" data-lang="SQL">-- Find chill reference tracks near 75 BPM in a minor key
-SELECT track_name, primary_artist, ROUND(tempo, 1) AS bpm, key
-FROM v_tracks_full
-JOIN user_likes USING(track_id)
-WHERE tempo BETWEEN 70 AND 80
-  AND mode = 0
-ORDER BY ABS(tempo - 75)
-LIMIT 10;</pre>
-              <div class="proj-actions">  
-                <a class="btn primary" href="/src/sql-terminal/"><span>&#9656; Open SQL Terminal</span></a>
-                <a class="btn" href="https://github.com/saiweekend/Spotify-Data-SQL-Project" target="_blank" rel="noopener"><span>&#9671; View Source</span></a>
-              </div>
-              <div class="blog-sig">エンドオブソロウ | Signed 33xo.</div>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- Post 1 -->
-      <article class="blog-post">
-        <div class="corner tl"></div>
-        <div class="blog-head">
-          <span class="blog-num">// 03</span>
-          <span class="blog-title">HUNIEVERSE</span>
-          <span class="blog-date">Entry 03</span>
-          <span class="blog-toggle">+</span>
-        </div>
-        <div class="blog-body">
-          <div class="blog-body-inner">
-            <div class="blog-img">
-              <img src="/assets/img/audio/postcard.png" alt="Entry 03" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\'blog-img-placeholder\'>ENTRY 03</div>'">
-            </div>
-            <div class="blog-text">
-          <iframe width="560" height="315" src="https://www.youtube.com/embed/kfCFWL4UTAM?si=BZsGBmLIjFHmK588" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-              <div class="blog-sig">エンドオブソロウ | Signed 33xo.</div>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- Post 2 -->
-      <article class="blog-post">
-        <div class="blog-head">
-          <span class="blog-num">// 02</span>
-          <span class="blog-title">BEWITCHING BOBA</span>
-          <span class="blog-date">Entry 02</span>
-          <span class="blog-toggle">+</span>
-        </div>
-        <div class="blog-body">
-          <div class="blog-body-inner">
-            <div class="blog-img">
-              <img src="/assets/img/audio/cobge8.jpg" alt="Entry 02" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\'blog-img-placeholder\'>ENTRY 02</div>'">
-            </div>
-            <div class="blog-text">
-              <iframe width="560" height="315" src="https://www.youtube.com/embed/hJOxoBnmUhc?si=vl1lPAlxvGua3IvL" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-              <div class="blog-sig">エンドオブソロウ | Signed 33xo.</div>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- Post 3 -->
-      <article class="blog-post">
-        <div class="corner br"></div>
-        <div class="blog-head">
-          <span class="blog-num">// 01</span>
-          <span class="blog-title">TOOLS PROGRAMING</span>
-          <span class="blog-date">Entry 01</span>
-          <span class="blog-toggle">+</span>
-        </div>
-        <div class="blog-body">
-          <div class="blog-body-inner">
-            <div class="blog-img">
-              <img src="/assets/img/temp_05.png" alt="Entry 01" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\'blog-img-placeholder\'>ENTRY 01</div>'">
-            </div>
-            <div class="blog-text">
-              <p> COMING SOON </p>
-              <div class="blog-sig">エンドオブソロウ | Signed 33xo.</div>
-            </div>
-          </div>
-        </div>
-      </article>
-
+      </div>
     </div>
 
-  </div>
-</main>
-
-<!-- ── FOOTER (4 other pages) ──────────────────────────────── -->
-<footer class="main">
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <div class="footer-quote">「Every step forward is one towards progress.」 #3A</div>
-      <div class="footer-note"><span data-en="C. SAI HALLIE // AUDIO DESIGNER" data-ja="C. サイ・ハリー // オーディオデザイナー">C. SAI HALLIE // AUDIO DESIGNER</span></div>
+    <div class="right">
+      <section class="panel" aria-live="polite">
+        <span class="net" id="pNet" aria-hidden="true">NET INSPECT_TOOLKIT</span>
+        <div class="panel-head">
+          <h2 id="pTitle">Item Inspect System</h2>
+          <span class="kind" id="pKind">TOOLS · UNREAL 5.6 C++</span>
+        </div>
+        <div class="stage" id="stage"></div>
+      </section>
+      <svg class="schem" viewBox="0 0 520 190" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M20 58h34l4-6 6 12 6-12 6 12 6-12 4 6h40"/>
+          <path d="M20 112h34l4-6 6 12 6-12 6 12 6-12 4 6h40"/>
+          <path d="M126 46v100l70-50z"/>
+          <path d="M196 96h40M236 96v-70H104l4-6 6 12 6-12 6 12 6-12 4 6"/>
+          <path d="M116 26v32h10"/>
+          <path d="M100 112v34m-10 0h20m-15 5h10m-5 5h0"/>
+          <path d="M236 96h90v-48h40M326 96h40M326 96v48h40"/>
+          <rect x="370" y="30" width="54" height="138" rx="2"/>
+          <path d="M370 48h-4M370 96h-4M370 144h-4"/>
+        </g>
+        <g fill="currentColor">
+          <circle cx="236" cy="96" r="2.6"/><circle cx="326" cy="96" r="2.6"/><circle cx="20" cy="58" r="2.4"/><circle cx="20" cy="112" r="2.4"/>
+          <circle cx="386" cy="48" r="3" fill="none" stroke="currentColor"/><circle cx="408" cy="48" r="3" fill="none" stroke="currentColor"/>
+          <circle cx="386" cy="72" r="3" fill="none" stroke="currentColor"/><circle cx="408" cy="72" r="3" fill="none" stroke="currentColor"/>
+          <circle cx="386" cy="96" r="3" fill="none" stroke="currentColor"/><circle cx="408" cy="96" r="3" fill="none" stroke="currentColor"/>
+          <circle cx="386" cy="120" r="3" fill="none" stroke="currentColor"/><circle cx="408" cy="120" r="3" fill="none" stroke="currentColor"/>
+          <circle cx="386" cy="144" r="3" fill="none" stroke="currentColor"/><circle cx="408" cy="144" r="3" fill="none" stroke="currentColor"/>
+          <text x="20" y="50">AUDIO_IN L</text><text x="20" y="104">AUDIO_IN R</text>
+          <text x="133" y="71">−</text><text x="133" y="126">+</text><text x="150" y="20">FB 10K</text>
+          <text x="244" y="90">MIX_OUT</text><text x="397" y="22" text-anchor="middle">SKILLS</text><text x="397" y="182" text-anchor="middle">J1</text>
+          <text x="430" y="51">WWISE</text><text x="430" y="75">FMOD</text><text x="430" y="99">UE5</text><text x="430" y="123">C++</text><text x="430" y="147">C#</text>
+          <text x="330" y="44">SQL</text><text x="330" y="140">PYTHON</text>
+        </g>
+      </svg>
     </div>
-    <div>
-      <div class="footer-nav-lbl"><span data-en="Navigate" data-ja="ナビゲート">Navigate</span></div>
-      <ul class="footer-nav">
-        <li><a href="index.html"><span>Library</span></a></li>
-        <li><a href="art.html"><span>Artwork</span></a></li>
-        <li><a href="blog.html"><span>Journal</span></a></li>
-        <li><a href="about.html"><span>Contact</span></a></li>
+  </div>
+
+  <div class="help">
+    <div class="rule" aria-hidden="true"></div>
+    <div class="help-row">
+      <span class="desc" id="desc">Resident Evil–style item inspection, ported from Blueprints to a C++ plugin.</span>
+      <span class="keys" aria-hidden="true">
+        <span><kbd>↑↓</kbd><span data-en="Select" data-ja="選択">Select</span></span>
+        <span><kbd>Enter</kbd><span data-en="Open" data-ja="開く">Open</span></span>
+        <span><kbd>Q</kbd><kbd>E</kbd><span data-en="Switch tab" data-ja="タブ切替">Switch tab</span></span>
+      </span>
+    </div>
+  </div>
+</div>
+
+<footer class="foot">
+  <div class="rule" aria-hidden="true"></div>
+  <div class="foot-row">
+    <div class="foot-brand">
+      <span class="foot-name scramble" data-en="C. Sai Hallie // Game Audio" data-ja="C. サイ・ハリー // ゲームオーディオ">C. Sai Hallie // Game Audio</span>
+      <span class="foot-note scramble" data-en="Music · Sound design · Wwise · FMOD · C++" data-ja="音楽 · サウンドデザイン · Wwise · FMOD · C++">Music · Sound design · Wwise · FMOD · C++</span>
+    </div>
+    <nav class="foot-nav" aria-label="Footer" data-label-en="Footer" data-label-ja="フッター">
+      <span class="foot-h" data-en="Navigate" data-ja="ナビゲート">Navigate</span>
+      <ul>
+        <li><a href="/index.html"><span data-en="Library" data-ja="ライブラリ">Library</span></a></li>
+        <li><a href="/src/programming.html"><span data-en="Programming" data-ja="プログラミング">Programming</span></a></li>
+        <li><a href="/src/art.html"><span data-en="Artwork" data-ja="アート">Artwork</span></a></li>
+        <li><a href="/src/blog.html"><span data-en="Journal" data-ja="ジャーナル">Journal</span></a></li>
+        <li><a href="/src/about.html"><span data-en="Contact" data-ja="コンタクト">Contact</span></a></li>
+      </ul>
+    </nav>
+    <div class="foot-social">
+      <span class="foot-h" data-en="Elsewhere" data-ja="リンク">Elsewhere</span>
+      <ul>
+        <li><a href="https://github.com/saiweekend" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/c-sai-hallie-1a1425195/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://on.soundcloud.com/dwBfF8ncvJ6WsNzp7" target="_blank" rel="noopener">SoundCloud</a></li>
+        <li><a href="https://instagram.com/saiweekend" target="_blank" rel="noopener">Instagram</a></li>
       </ul>
     </div>
   </div>
-  <div class="footer-bottom">
-    <div>UNIT <span class="lbl">CSH-AUDIO-01</span> // <span class="lbl">2025</span></div>
-    <div>SAIHALLIE.COM</div>
+  <div class="foot-bottom">
+    <span class="scramble" data-en="Unit CSH-AUDIO-01 // 2026" data-ja="ユニット CSH-AUDIO-01 // 2026">Unit CSH-AUDIO-01 // 2026</span>
+    <span class="scramble">saihallie.com</span>
   </div>
 </footer>
 
-<script src="main.js"></script>
+<script>
+window.NIER_PAGE = {
+  intro: false,
+  entries: [
+ {
+  "group": "Tools & Systems · C++",
+  "groupJa": "ツール・システム · C++",
+  "_g": "Tools",
+  "title": "Item Inspect System",
+  "titleJa": "アイテム調査システム",
+  "year": "C++",
+  "net": "INSPECT_TOOLKIT",
+  "kind": "TOOLS · UNREAL 5.6 C++",
+  "kindJa": "ツール · UNREAL 5.6 C++",
+  "desc": "Resident Evil–style item inspection, ported from Blueprints to a C++ plugin.",
+  "descJa": "バイオハザード風のアイテム調査を、BlueprintからC++プラグインへ移植。",
+  "mp4": "/assets/video/item-inspect-demo.mp4",
+  "poster": "/assets/video/item-inspect-poster.jpg",
+  "body": [
+   [
+    "A Resident Evil–style inspect system I first built in Blueprints for my first-person project: walk up to an item, press E, and turn it over in your hands. Notes can be read in place, and everything else goes into a stacking inventory.",
+    "一人称視点のプロジェクトのために、まずBlueprintで作ったバイオハザード風の調査システムです。アイテムに近づいてEを押すと、手に取って回しながら調べられます。メモはその場で読めて、それ以外のアイテムはスタック対応のインベントリに入ります。"
+   ],
+   [
+    "I then rebuilt it as a C++ plugin for Unreal Engine 5.6. Each Blueprint became a small reusable class: items and notes, a scene-capture inspect viewer, an inventory component, and player components for interaction, Quake-style lean and physics grabbing. Each component binds its own Enhanced Input action, so it works without any Blueprint wiring.",
+    "その後、Unreal Engine 5.6向けのC++プラグインとして作り直しました。各Blueprintを再利用しやすい小さなクラスに分けています：アイテムとメモ、シーンキャプチャを使った調査ビューア、インベントリコンポーネント、そしてインタラクション・Quake風リーン・物理グラブのプレイヤーコンポーネント。各コンポーネントが自分でEnhanced Inputのアクションをバインドするので、Blueprintでの配線は不要です。"
+   ]
+  ],
+  "bpmap": [
+   [
+    "BP_BaseItem",
+    "AInspectableItem"
+   ],
+   [
+    "BP_BaseNote",
+    "AInspectNoteItem"
+   ],
+   [
+    "BP_InspectItem",
+    "AInspectViewer"
+   ],
+   [
+    "BPC_InventoryComponent",
+    "UInspectInventoryComponent"
+   ],
+   [
+    "S_Item",
+    "FInspectItemData"
+   ],
+   [
+    "InteractInterface",
+    "IInspectInteractable"
+   ],
+   [
+    "Line Trace + IA_Interact (character)",
+    "UInspectInteractionComponent"
+   ]
+  ],
+  "stack": [
+   "C++",
+   "Unreal Engine 5.6",
+   "Enhanced Input",
+   "UMG",
+   "Scene Capture",
+   "Physics Handle"
+  ],
+  "mech": [
+   "Reusable components that bind their own input; a scene capture limited to the inspected item; all-or-nothing inventory stacking",
+   "入力を自分でバインドする再利用可能なコンポーネント、調査中のアイテムだけを描くシーンキャプチャ、スタックを分割しないインベントリ追加"
+  ],
+  "cap": [
+   "Interact: inspect up close or straight to the inventory, the same branch as the Blueprint:",
+   "インタラクト：元のBlueprintと同じ分岐で、近くで調べるか、そのままインベントリへ："
+  ],
+  "lang": "C++",
+  "code": "bool AInspectableItem::Interact_Implementation(ACharacter* Interactor)\n{\n    if (!Interactor)\n    {\n        return false;\n    }\n\n    // Blueprint: Branch (Inspect?) -> Spawn BP_InspectItem : Add To Inventory\n    if (bInspect)\n    {\n        return BeginInspect(Interactor) != nullptr;\n    }\n    return AddToInventory(Interactor);\n}",
+  "shots": [
+   [
+    "/assets/img/programming/inspect/item-interact-and-icons",
+    "Interact, inspect and icons",
+    "インタラクト・調査・アイコン"
+   ],
+   [
+    "/assets/img/programming/inspect/movement-lean-trace",
+    "Movement, lean and trace",
+    "移動・リーン・トレース"
+   ],
+   [
+    "/assets/img/programming/inspect/grabbing-system",
+    "Grabbing system",
+    "グラブシステム"
+   ],
+   [
+    "/assets/img/programming/inspect/item-details-panel",
+    "Item settings",
+    "アイテム設定"
+   ]
+  ],
+  "source": "https://github.com/saiweekend/InspectToolkit",
+  "player": true
+ },
+ {
+  "_g": "Tools",
+  "title": "Quake Movement",
+  "titleJa": "Quake風ムーブメント",
+  "year": "C++",
+  "net": "QUAKE_MOVEMENT",
+  "kind": "TOOLS · UNREAL 5.6 C++",
+  "kindJa": "ツール · UNREAL 5.6 C++",
+  "desc": "Quake-style camera lean, sprint and head bob, as drop-in C++ components.",
+  "descJa": "Quake風のカメラリーン、ダッシュ、ヘッドボブを、そのまま使えるC++コンポーネントに。",
+  "mp4": "/assets/video/quake-lean-demo.mp4",
+  "poster": "/assets/video/quake-lean-poster.jpg",
+  "body": [
+   [
+    "The movement feel from my first-person project. When you strafe on the ground, the camera rolls a few degrees into the turn like Quake, and it eases back when you stop or jump. Sprint is a hold, and the head bob changes between idle, walk and sprint.",
+    "一人称視点プロジェクトの操作感です。地上で横移動すると、Quakeのようにカメラが数度その方向へ傾き、止まったりジャンプしたりすると元に戻ります。ダッシュは長押しで、ヘッドボブは待機・歩き・ダッシュで切り替わります。"
+   ],
+   [
+    "In C++ each part is its own component that binds its own input, so lean, sprint and head bob can be added to any character separately and tuned in the Details panel. The lean keeps the Blueprint's exact condition, and the head bob only switches camera shakes when the movement state changes.",
+    "C++では各要素を、自分で入力をバインドする独立したコンポーネントにしました。リーン・ダッシュ・ヘッドボブを別々にどのキャラクターにも追加でき、詳細パネルで調整できます。リーンは元のBlueprintの条件をそのまま残し、ヘッドボブは移動状態が変わったときだけカメラシェイクを切り替えます。"
+   ]
+  ],
+  "bpmap": [
+   [
+    "Quake Lean (function)",
+    "UInspectLeanComponent"
+   ],
+   [
+    "IA_Sprint / Stop Sprint",
+    "UInspectSprintComponent"
+   ],
+   [
+    "HeadBobTick + Idle / Walk / Sprint shakes",
+    "UInspectHeadbobComponent"
+   ]
+  ],
+  "stack": [
+   "C++",
+   "Unreal Engine 5.6",
+   "Enhanced Input",
+   "Character Movement",
+   "Camera Shakes"
+  ],
+  "mech": [
+   "Lean only while moving on the ground and strafing; RInterpTo on the control rotation's roll; head bob chosen from the movement state",
+   "地上で移動しながら横移動しているときだけリーン、コントロール回転のロールをRInterpToで補間、移動状態からヘッドボブを選択"
+  ],
+  "cap": [
+   "Quake lean, Blueprint condition kept as a comment:",
+   "Quake風リーン（元のBlueprintの条件をコメントで残しています）："
+  ],
+  "lang": "C++",
+  "code": "// Blueprint: VectorLength(Velocity) > 0 AND NOT IsFalling AND ScaleVal != 0\nconst bool bCanLean = Character->GetVelocity().Size() > MinSpeed\n    && !Movement->IsFalling()\n    && !FMath::IsNearlyZero(StrafeInput);\n\nconst float TargetRoll = bCanLean ? FMath::Sign(StrafeInput) * LeanAngle : 0.f;\nconst FRotator Current = PC->GetControlRotation();\nPC->SetControlRotation(FMath::RInterpTo(\n    Current, FRotator(Current.Pitch, Current.Yaw, TargetRoll), DeltaTime, LeanSpeed));",
+  "shots": [
+   [
+    "/assets/img/programming/inspect/movement-lean-trace",
+    "Movement and Quake lean",
+    "移動とQuake風リーン"
+   ]
+  ],
+  "source": "https://github.com/saiweekend/InspectToolkit",
+  "player": true
+ },
+ {
+  "_g": "Tools",
+  "title": "HL2 Physics Pickup",
+  "titleJa": "HL2風 物理ピックアップ",
+  "year": "C++",
+  "net": "PHYSICS_PICKUP",
+  "kind": "TOOLS · UNREAL 5.6 C++",
+  "kindJa": "ツール · UNREAL 5.6 C++",
+  "desc": "Half-Life 2–style pickup: grab physics props and carry them in front of the camera.",
+  "descJa": "Half-Life 2風のピックアップ：物理オブジェクトをつかんで、カメラの前に持ち運ぶ。",
+  "mp4": "/assets/video/physics-pickup-demo.mp4",
+  "poster": "/assets/video/physics-pickup-poster.jpg",
+  "body": [
+   [
+    "Look at a prop and click to pick it up, Half-Life 2 style. It floats in front of the camera while you walk and look around, and another click drops it.",
+    "オブジェクトを見てクリックすると、Half-Life 2のように持ち上げられます。歩いたり見回したりする間はカメラの前に浮かび、もう一度クリックすると下ろします。"
+   ],
+   [
+    "The C++ version is one component around a physics handle. It only grabs bodies that are simulating physics, and it updates the hold point on the component tick instead of a 0.01-second timer, so it only does work while something is held. In C++ I also added two Half-Life 2 touches: the object turns with your view, and right-click throws it.",
+    "C++版は物理ハンドルを使った1つのコンポーネントです。物理シミュレーション中のものだけをつかみ、0.01秒のタイマーではなくコンポーネントのTickで保持位置を更新するので、何かを持っている間だけ処理が動きます。C++ではHalf-Life 2らしい要素も2つ追加しました：オブジェクトが視点に合わせて向きを変え、右クリックで投げられます。"
+   ]
+  ],
+  "bpmap": [
+   [
+    "Grabbing System (Left Mouse)",
+    "UInspectGrabComponent::ToggleGrab"
+   ],
+   [
+    "LineTraceByChannel + Grab Component",
+    "TryGrab()"
+   ],
+   [
+    "Object Pick Up Tick (0.01 s timer)",
+    "TickComponent, only while holding"
+   ],
+   [
+    "(new in C++)",
+    "Throw(), turn with view"
+   ]
+  ],
+  "stack": [
+   "C++",
+   "Unreal Engine 5.6",
+   "Physics Handle",
+   "Enhanced Input"
+  ],
+  "mech": [
+   "Trace from the camera, grab with a physics handle, follow a hold point each frame, release or throw",
+   "カメラからトレース、物理ハンドルでつかみ、毎フレーム保持位置に追従、離すか投げる"
+  ],
+  "cap": [
+   "Carrying: the hold point follows the camera every frame while something is held:",
+   "持ち運び：何かを持っている間、保持位置が毎フレームカメラに追従："
+  ],
+  "lang": "C++",
+  "code": "void UInspectGrabComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)\n{\n    Super::TickComponent(DeltaTime, TickType, ThisTickFunction);\n\n    if (!IsGrabbing())\n    {\n        SetComponentTickEnabled(false); // dropped or destroyed\n        return;\n    }\n\n    // Blueprint: Set Target Location (camera + forward * Holding Distance)\n    FVector Start, Direction;\n    if (GetViewPoint(Start, Direction))\n    {\n        const FVector HoldPoint = Start + Direction * HoldingDistance;\n        PhysicsHandle->SetTargetLocationAndRotation(HoldPoint,\n            (InspectGrab::ViewYaw(Direction) * HeldRotationOffset).Rotator());\n    }\n}",
+  "shots": [
+   [
+    "/assets/img/programming/inspect/grabbing-system",
+    "Grabbing system",
+    "グラブシステム"
+   ]
+  ],
+  "source": "https://github.com/saiweekend/InspectToolkit",
+  "player": true
+ },
+ {
+  "group": "Games",
+  "groupJa": "ゲーム",
+  "_g": "Games",
+  "title": "HunieVerse",
+  "year": "VIDEO",
+  "yearJa": "映像",
+  "net": "HUNIEVERSE",
+  "kind": "GAME · VIDEO",
+  "kindJa": "ゲーム · 映像",
+  "img": "/assets/img/audio/postcard.png",
+  "desc": "Watch HunieVerse on YouTube.",
+  "descJa": "HunieVerseの映像を見る。",
+  "video": "kfCFWL4UTAM",
+  "player": true
+ },
+ {
+  "_g": "Games",
+  "title": "Bewitching Boba",
+  "year": "VIDEO",
+  "yearJa": "映像",
+  "net": "BEWITCHING_BOBA",
+  "kind": "GAME · VIDEO",
+  "kindJa": "ゲーム · 映像",
+  "img": "/assets/img/audio/cobge8.jpg",
+  "desc": "Watch Bewitching Boba on YouTube.",
+  "descJa": "Bewitching Bobaの映像を見る。",
+  "video": "hJOxoBnmUhc",
+  "player": true
+ },
+ {
+  "group": "Web & Data",
+  "groupJa": "ウェブ・データ",
+  "_g": "Web",
+  "title": "PulseBoard",
+  "titleJa": "PulseBoard",
+  "year": "LIVE",
+  "yearJa": "公開中",
+  "yClass": "live",
+  "net": "PULSEBOARD",
+  "kind": "WEB APP · REACT",
+  "kindJa": "ウェブアプリ · REACT",
+  "img": "/assets/img/programming/pulseboard-card.svg",
+  "desc": "Live transaction dashboard: virtualized feed, Web Worker aggregation, live Web Vitals.",
+  "descJa": "リアルタイム取引ダッシュボード：仮想化フィード、Web Worker集計、Web Vitals表示。",
+  "body": [
+   [
+    "A live transaction-monitoring dashboard built to demonstrate frontend performance work directly instead of just claiming it. The feed table is virtualized so a few-thousand-row feed never costs more than what's on screen, the chart bundle is code-split and loaded on demand, and a Web Worker handles the rolling aggregation off the main thread. A panel on the dashboard shows the page's own live Core Web Vitals — the same numbers a RUM tool like New Relic Browser reports.",
+    "フロントエンドのパフォーマンス改善を、言葉だけでなく実際に見せるために作ったリアルタイム取引モニタリングのダッシュボード。数千行のフィードは仮想化され、画面に見えている分しか描画しません。チャートはコード分割でオンデマンドに読み込み、集計はWeb Workerがメインスレッドの外で処理します。ダッシュボード上のパネルには、このページ自身のCore Web Vitalsがリアルタイムで表示されます（New Relic BrowserなどのRUMツールと同じ指標）。"
+   ]
+  ],
+  "stack": [
+   "React 18",
+   "TypeScript",
+   "react-window",
+   "Express",
+   "WebSocket"
+  ],
+  "mech": [
+   "Virtualized rendering, code-split charts, Web Worker aggregation, live Web Vitals",
+   "仮想化レンダリング、チャートのコード分割、Web Workerによる集計、リアルタイムWeb Vitals"
+  ],
+  "cap": [
+   "The fraud rule that flags a burst:",
+   "短時間の連続取引を検知する不正ルール："
+  ],
+  "lang": "TS",
+  "code": "// 3+ transactions from the same user inside 60s\nconst recent = history.filter(t =>\n  t.userId === tx.userId && tx.timestamp - t.timestamp <= 60_000\n);\nconst flagged = recent.length >= 3 || tx.amountMinor > 300_000;",
+  "demo": "/src/pulseboard-demo/index.html",
+  "source": "https://github.com/saiweekend/PulseBoard"
+ },
+ {
+  "_g": "Web",
+  "title": "PayFlow",
+  "titleJa": "PayFlow",
+  "year": "LIVE",
+  "yearJa": "公開中",
+  "yClass": "live",
+  "net": "PAYFLOW",
+  "kind": "WEB APP · VUE 3",
+  "kindJa": "ウェブアプリ · VUE 3",
+  "img": "/assets/img/programming/payflow-card.svg",
+  "desc": "P2P and QR payments with idempotent transfers.",
+  "descJa": "べき等な送金に対応したP2P・QR決済アプリ。",
+  "body": [
+   [
+    "A P2P and QR-payments app built around one idea: a payments product can't survive a naive retry. Every transfer requires an idempotency key, so a request that times out and gets retried replays the original result instead of moving money twice. Auth tokens never touch localStorage, and every field on the transfer DTO is whitelisted server-side rather than silently passed through.",
+    "「単純なリトライに耐えられない決済サービスは成り立たない」という考えを軸にしたP2P・QR決済アプリ。すべての送金にべき等キーが必要なので、タイムアウト後に再送されたリクエストは二重に送金せず、最初の結果をそのまま返します。認証トークンはlocalStorageに保存せず、送金DTOの各フィールドはサーバー側でホワイトリスト化しています。"
+   ]
+  ],
+  "stack": [
+   "Vue 3",
+   "TypeScript",
+   "Pinia",
+   "NestJS",
+   "Passport JWT"
+  ],
+  "mech": [
+   "Idempotency-key transfers, integer-yen math, hand-rolled virtual scrolling",
+   "べき等キーによる送金、整数（円）での金額計算、自作の仮想スクロール"
+  ],
+  "cap": [
+   "The retry path that actually matters:",
+   "本当に重要なリトライ処理："
+  ],
+  "lang": "TS",
+  "code": "// Second attempt, same Idempotency-Key header\nconst cached = store.get(idempotencyKey);\nif (cached) return cached;          // replay — balance untouched\nconst result = transfer(sender, recipient, amountMinor);\nstore.save(idempotencyKey, result); // first time only\nreturn result;",
+  "demo": "/src/payflow-demo/index.html",
+  "source": "https://github.com/saiweekend/PayFlow"
+ },
+ {
+  "_g": "Web",
+  "title": "Music Library · SQL",
+  "titleJa": "ミュージックライブラリ · SQL",
+  "year": "LIVE",
+  "yearJa": "公開中",
+  "yClass": "live",
+  "net": "MUSIC_LIBRARY_SQL",
+  "kind": "DATA · SQLITE",
+  "kindJa": "データ · SQLITE",
+  "img": "/assets/img/programming/sql-library.svg",
+  "desc": "My Spotify likes as a SQLite database, with an in-browser SQL terminal.",
+  "descJa": "Spotifyの「いいね」曲をSQLite化。ブラウザ内SQLターミナル付き。",
+  "body": [
+   [
+    "A normalized SQLite catalog of my Spotify Liked Songs. Full ETL pipeline, analytical Jupyter notebook, and an in-browser SQL terminal running SQLite via WebAssembly. Doubles as a sound-design reference — query for tempo, key, and genre to find candidate tracks for whatever I'm scoring.",
+    "Spotifyで「いいね」した曲を正規化したSQLiteカタログ。ETLパイプライン一式、分析用のJupyterノートブック、WebAssemblyでSQLiteを動かすブラウザ内SQLターミナルを含みます。テンポ・キー・ジャンルで検索して、制作中の曲の参考トラックを探すサウンドデザイン用リファレンスとしても使っています。"
+   ]
+  ],
+  "stack": [
+   "SQLite",
+   "Python",
+   "Spotify Web API",
+   "sql.js (WASM)"
+  ],
+  "mech": [
+   "10 tables in 3NF, 7 indexes, 2 convenience views",
+   "第3正規形のテーブル10個、インデックス7個、ビュー2個"
+  ],
+  "mechLabel": [
+   "Schema",
+   "スキーマ"
+  ],
+  "cap": [
+   "The query I actually use:",
+   "実際に使っているクエリ："
+  ],
+  "lang": "SQL",
+  "code": "-- Find chill reference tracks near 75 BPM in a minor key\nSELECT track_name, primary_artist, ROUND(tempo, 1) AS bpm, key\nFROM v_tracks_full\nJOIN user_likes USING(track_id)\nWHERE tempo BETWEEN 70 AND 80\n  AND mode = 0\nORDER BY ABS(tempo - 75)\nLIMIT 10;",
+  "demo": "/src/sql-terminal/",
+  "demoLabel": [
+   "Open SQL terminal",
+   "SQLターミナルを開く"
+  ],
+  "sameTab": true,
+  "source": "https://github.com/saiweekend/Spotify-Data-SQL-Project"
+ }
+],
+  stage(e, { LIVE, T, esc }) {
+    const tr = pair => T(pair[0], pair[1]);
+    let body = "";
+    if (e.video) {
+      body += LIVE
+        ? `<div class="proj-video"><iframe src="https://www.youtube.com/embed/${e.video}" title="${esc(e.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div>`
+        : `<div class="ph"><div class="mark" aria-hidden="true"></div><p>${T("The YouTube player loads here on saihallie.com.", "saihallie.comでは、ここにYouTubeのプレーヤーが表示されます。")}</p><a class="btn" href="https://www.youtube.com/watch?v=${e.video}" target="_blank" rel="noopener">${T("Open on YouTube", "YouTubeで開く")} ↗</a></div>`;
+    }
+    if (e.mp4) body += `<div class="proj-video"><video controls muted playsinline preload="metadata" poster="${esc(e.poster)}"><source src="${esc(e.mp4)}" type="video/mp4"></video></div>`;
+    (e.body || []).forEach(p => { body += `<p>${esc(tr(p))}</p>`; });
+    if (e.bpmap) body += `<table class="bp-map"><thead><tr><th scope="col">Blueprint</th><th scope="col">C++</th></tr></thead><tbody>${e.bpmap.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}</tbody></table>`;
+    if (e.stack) {
+      body += `<dl class="proj-meta"><dt>${T("Stack", "技術スタック")}</dt><dd><div class="chips">${e.stack.map(s => `<span class="chip">${esc(s)}</span>`).join("")}</div></dd>` +
+        `<dt>${esc(tr(e.mechLabel || ["Core mechanic", "主な仕組み"]))}</dt><dd>${esc(tr(e.mech))}</dd></dl>`;
+    }
+    if (e.code) body += `<p class="code-cap">${esc(tr(e.cap))}</p><pre class="code" data-lang="${esc(e.lang)}">${esc(e.code)}</pre>`;
+    if (e.demo || e.source) {
+      body += `<div class="proj-actions">` +
+        (e.demo ? `<a class="btn primary" href="${esc(e.demo)}"${e.sameTab ? "" : ' target="_blank" rel="noopener"'}>${esc(tr(e.demoLabel || ["Open live demo", "ライブデモを開く"]))} ↗</a>` : "") +
+        (e.source ? `<a class="btn" href="${esc(e.source)}" target="_blank" rel="noopener">${T("View source", "ソースを見る")} ↗</a>` : "") + `</div>`;
+    }
+    if (e.soon) body += `<div class="soon">${T("COMING SOON", "近日公開")}</div>`;
+    if (e.shots) body += `<div class="shots"><span class="foot-h">${T("Original Blueprints", "元のBlueprint")}</span><div class="shot-row">${e.shots.map(sh =>
+      `<a href="${esc(sh[0])}.jpg" target="_blank" rel="noopener"><img src="${esc(sh[0])}-thumb.jpg" alt="${esc(T(sh[1], sh[2]))}" loading="lazy"><span>${esc(T(sh[1], sh[2]))}</span></a>`).join("")}</div></div>`;
+    body += `<div class="sig">エンドオブソロウ | Signed 33xo.</div>`;
+    const art = e.img ? `<figure class="proj-art"><img src="${esc(e.img)}" alt="${esc(e.title)}" loading="lazy"></figure>` : "";
+    return `<div class="proj${art ? "" : " solo"}">${art}<div class="proj-body">${body}</div></div>`;
+  },
+};
+</script>
+<script src="/src/nier.js"></script>
 </body>
 </html>

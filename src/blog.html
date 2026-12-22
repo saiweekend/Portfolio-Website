@@ -1,154 +1,257 @@
 <!DOCTYPE html>
-<html lang="en">
-<link rel="icon" "href="/assets/img/favicon.png">
+<html lang="en" class="page-journal">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>C. Sai Hallie — Journal</title>
-<meta name="description" content="Writings, reflections, and process notes by C. Sai Hallie.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title data-en="C. Sai Hallie — Journal" data-ja="C. サイ・ハリー — ジャーナル">C. Sai Hallie — Journal</title>
+<meta name="description" content="Journal entries by C. Sai Hallie (33xo): process, sound, and the space between the noise.">
+<meta name="theme-color" content="#d6d1ba">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@300;400;500&family=Share+Tech+Mono&display=swap">
 <link rel="stylesheet" href="/dist/rodin.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="/src/nier.css">
+<script>
+  try { if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("js-intro"); } catch (e) {}
+</script>
 </head>
 <body>
+<canvas id="gl" aria-hidden="true"></canvas>
 
-<!-- ── NAV ─────────────────────────────────────────────────── -->
-<nav class="top">
-  <div class="nav-id"><span class="lbl">ID:</span>CSH-AUDIO-01</div>
-  <ul class="nav-links">
-    <li><a href="/index.html" data-en="Library" data-ja="ライブラリ">Library</a></li>
-    <li><a href="programming.html" data-en="Programming" data-ja="プログラミング">Programming</a></li>
-    <li><a href="art.html" data-en="Artwork" data-ja="アート">Artwork</a></li>
-    <li><a href="blog.html" class="current" data-en="Journal" data-ja="ジャーナル">Journal</a></li>
-    <li><a href="about.html" data-en="Contact" data-ja="コンタクト">Contact</a></li>
-  </ul>
-  <button class="lang-toggle" aria-label="Toggle language" type="button">
-    <span class="lang-option" data-lang="en">EN</span>
-    <span class="lang-sep">/</span>
-    <span class="lang-option" data-lang="ja">日本語</span>
-  </button>
-  <div class="nav-ver">v2.0 // 2025</div>
-</nav>
-
-<!-- ── PAGE HEAD ───────────────────────────────────────────── -->
-<header class="page-head">
-  <div class="container page-head-inner">
-    <div class="page-eyebrow"><span data-en="Sector 04 // Field Journal" data-ja="セクター 04 // フィールド日誌">Sector 04 // Field Journal</span></div>
-    <h1 class="page-title scramble"><span class="accent">/</span><span data-en="Journal" data-ja="ジャーナル"> Journal </span></h1>
-    <div class="page-sub"><span data-en="Signed 33xo // エンドオブソロウ" data-ja="Signed 33xo // エンドオブソロウ">Signed 33xo // エンドオブソロウ</span></div>
+<div class="wrap">
+  <div class="strip">
+    <span class="who" data-en="C. Sai Hallie // Game Audio" data-ja="C. サイ・ハリー // ゲームオーディオ">C. Sai Hallie // Game Audio</span>
+    <span class="status">
+      <span class="loader" aria-hidden="true"><i style="--s:7px;--d:0s"></i><i style="--s:6px;--d:.1s"></i><i style="--s:5px;--d:.2s"></i><i style="--s:4px;--d:.3s"></i><i style="--s:3px;--d:.4s"></i></span>
+      <span class="online">CSH-AUDIO-01 <span data-en="Online" data-ja="オンライン">Online</span></span>
+      <button class="lang-toggle" id="lang" type="button" aria-label="日本語に切り替える"><span class="lang-option" data-lang="en">EN</span><span class="lang-sep" aria-hidden="true">/</span><span class="lang-option" data-lang="ja">日本語</span></button>
+    </span>
   </div>
-</header>
 
-<main>
-  <div class="container">
+  <div class="tabbar">
+    <div class="tabs-scroll">
+      <nav class="tabs" aria-label="Site sections" data-label-en="Site sections" data-label-ja="サイトメニュー">
+        <span class="hint-key" aria-hidden="true">Q</span>
+        <a class="tab" style="--i:0" href="/index.html"><span class="ic"></span><span data-en="Library" data-ja="ライブラリ">Library</span></a>
+        <a class="tab" style="--i:1" href="/src/programming.html"><span class="ic"></span><span data-en="Programming" data-ja="プログラミング">Programming</span></a>
+        <a class="tab" style="--i:2" href="/src/art.html"><span class="ic"></span><span data-en="Artwork" data-ja="アート">Artwork</span></a>
+        <a class="tab" style="--i:3" href="/src/blog.html" aria-current="page"><span class="ic"></span><span data-en="Journal" data-ja="ジャーナル">Journal</span></a>
+        <a class="tab" style="--i:4" href="/src/about.html"><span class="ic"></span><span data-en="Contact" data-ja="コンタクト">Contact</span></a>
+        <span class="hint-key" aria-hidden="true">E</span>
+      </nav>
+    </div>
+    <div class="rule" aria-hidden="true"></div>
+  </div>
 
-    <p class="reveal" style="max-width:640px;color:var(--muted);margin:2rem 0 0;font-size:0.92rem;line-height:1.8;border-left:2px solid var(--gold-dim);padding-left:1.1rem;">
-      Reflections on process, sound, and the space between the noise. Click any entry to expand.
-    </p>
+  <div class="title-row">
+    <h1 class="scramble" style="--fit:6.4" data-en="JOURNAL" data-ja="ジャーナル">JOURNAL</h1>
+    <span class="sub scramble" data-en="-Field Journal" data-ja="-フィールド日誌">-Field Journal</span>
+  </div>
 
-    <div class="blog-list reveal">
-
-      <!-- Post 1 -->
-      <article class="blog-post">
-        <div class="corner tl"></div>
-        <div class="blog-head">
-          <span class="blog-num">// 03</span>
-          <span class="blog-title">Reclaiming the Path</span>
-          <span class="blog-date">Entry 03</span>
-          <span class="blog-toggle">+</span>
+  <div class="main">
+    <div class="left">
+      <div class="menu">
+        <div class="cursor" id="cursor" aria-hidden="true">
+          <svg viewBox="0 0 34 16"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 4h8M0 12h8M24 8h6"/><path d="M8 1.5v13L24 8z" style="fill:var(--paper-hi)"/><path d="M10.2 4h3M10.2 12h3M11.7 10.5v3"/></g><circle cx="31.5" cy="8" r="2.2" style="fill:var(--accent)"/></svg>
         </div>
-        <div class="blog-body">
-          <div class="blog-body-inner">
-            <div class="blog-img">
-              <img src="/assets/img/artwork/blog-post.png" alt="Entry 03" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\'blog-img-placeholder\'>ENTRY 03</div>'">
-            </div>
-            <div class="blog-text">
-              <p>In my early years I would participate in a myriad of different academic challenges and accelerations much to my dislike and discomfort, but I think becoming uncomfortable is the only true way to understand something. Yet, I hadn't figured out what I needed to understand.</p>
-              <p>Many times when I had my head down in a text book I would much rather be in a fantasy land pertaining to the newest show that I had watched that evening prior. Although cumbersome I found outlets through activities such as the arts and reading. I remember how much I used to read as a kid. Reading tales of far away lands today sound about as much as fiction as the stories themselves.</p>
-              <p>Later my grandmother actually showed me the world wide web, and the lustrous world of video games. Her and I would often indulge ourselves in point-and-click mysteries. A childhood saturated with adventure often found through a story or a click — I think that is what I learned to understand, or so I thought.</p>
-              <p>The overbearing guilt and responsibility of growing up in a traditional society where one is supposed to graduate from an institution, get a salary job, and have a family is just cliché. I think what I came to understand is how lonely I am for following a path that I never really decided fully for myself. I believe it is time to reclaim the future, my dreams, my ambition. What it means to be the architect of my own creation, and not destruction.</p>
-              <div class="blog-sig">エンドオブソロウ | Signed 33xo.</div>
-            </div>
-          </div>
+        <ul class="list" id="list" aria-label="Journal entries" data-label-en="Journal entries" data-label-ja="ジャーナルのエントリー"></ul>
+      </div>
+      <div class="objective">
+        <span class="where">saihallie.com</span>
+        <span class="goal"><em data-en="[ Every step forward is one towards progress ] - #3A" data-ja="[ 一歩一歩が、前進への一歩 ] - #3A">[ Every step forward is one towards progress ] - #3A</em></span>
+        <p data-en="Reflections on process, sound, and the space between the noise. Signed 33xo // エンドオブソロウ." data-ja="制作の過程、音、そしてノイズのあいだの空間についての記録。Signed 33xo // エンドオブソロウ。">Reflections on process, sound, and the space between the noise. Signed 33xo // エンドオブソロウ.</p>
+        <div class="links">
+          <a class="btn" href="https://on.soundcloud.com/dwBfF8ncvJ6WsNzp7" target="_blank" rel="noopener">SoundCloud</a>
+          <a class="btn" href="/src/about.html" data-en="Contact" data-ja="コンタクト">Contact</a>
         </div>
-      </article>
-
-      <!-- Post 2 -->
-      <article class="blog-post">
-        <div class="blog-head">
-          <span class="blog-num">// 02</span>
-          <span class="blog-title">On Drums, China Poet, and April</span>
-          <span class="blog-date">Entry 02</span>
-          <span class="blog-toggle">+</span>
-        </div>
-        <div class="blog-body">
-          <div class="blog-body-inner">
-            <div class="blog-img">
-              <img src="/assets/img/artwork/blog-post-02.png" alt="Entry 02" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\'blog-img-placeholder\'>ENTRY 02</div>'">
-            </div>
-            <div class="blog-text">
-              <p>I had been experimenting with Imagiro and their whole line up of VST's since February. After my release of Alabaster I wanted to revisit making something more abridged, and decided to make an April project that would be my thesis on paper.</p>
-              <p>Writing piano first has been a staple in my sound design. I usually process ping-pong delay alongside a secondary granularized version of the initial piano sketch that I write to give a nice feeling of enclosure with these melodies.</p>
-              <p>The drums are always a struggle for me most of the time so I decided to hit up one of my producer friends for some advice. That's when I found the page China Poet on Instagram. The emphasis on melodrama is just the tip of the iceberg. Selectiveness is something that is obsessive when I hear this producer's sounds. Everything is crafted to support their sound, but enough so that each component has its own story, its own vitality, its own "something special".</p>
-              <p>I bought both of his kits, and I appreciate the "Game Like" presence. Similar to a game that builds stories and character with texture and selectiveness — isolation joined together in harmony. Alone in a room full of people. I am currently working on a new edition to my discography which will be a new drum kit called the "coloring book".</p>
-              <div class="blog-sig">エンドオブソロウ | Signed 33xo.</div>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- Post 3 -->
-      <article class="blog-post">
-        <div class="corner br"></div>
-        <div class="blog-head">
-          <span class="blog-num">// 01</span>
-          <span class="blog-title">Self Foundation</span>
-          <span class="blog-date">Entry 01</span>
-          <span class="blog-toggle">+</span>
-        </div>
-        <div class="blog-body">
-          <div class="blog-body-inner">
-            <div class="blog-img">
-              <img src="/assets/img/artwork/blog-post-03.jpg" alt="Entry 01" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\'blog-img-placeholder\'>ENTRY 01</div>'">
-            </div>
-            <div class="blog-text">
-              <p>What is a foundation? The literal diction is the lowest load-bearing part of a building, typically below ground level. But what happens when you put "self" in front of the word? Well — I believe you change its meaning entirely.</p>
-              <p>Putting yourself first is something I never thought of while making my music or doing anything artistically, but it is something I think more of now as I grow older. I always thought of my modalities as something that would be for the betterment of others, but I would soon be met with burnout, and disharmony from within myself.</p>
-              <p>I recently have been making shifts in my life, and I have realized that I wanted to be an educator. This way I can enrich those around me whilst still building my own self foundation. The literal diction of self foundation is "a strong and positive sense of self to be a foundation for immunization against depression, but it is hard to build and maintain".</p>
-              <p>Any job of construction is hard to do alone, so I had to find builders with similar ideas of building a place void of oppressive and hedonistic prerogatives. These builders — for that I am grateful. They are the ones who help me lift pillars too heavy. Who know when it's time to rest, and when it's time to work. A community who puts themselves first but enriches others. A place where one can truly smile.</p>
-              <div class="blog-sig">エンドオブソロウ | Signed 33xo.</div>
-            </div>
-          </div>
-        </div>
-      </article>
-
+      </div>
     </div>
 
-  </div>
-</main>
-
-<!-- ── FOOTER ──────────────────────────────────────────────── -->
-<footer class="main">
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <div class="footer-quote">「Every step forward is one towards progress.」 #3A</div>
-      <div class="footer-note"><span data-en="C. SAI HALLIE // AUDIO DESIGNER" data-ja="C. サイ・ハリー // オーディオデザイナー">C. SAI HALLIE // AUDIO DESIGNER</span></div>
+    <div class="right">
+      <section class="panel" aria-live="polite">
+        <span class="net" id="pNet" aria-hidden="true">NET ENTRY_03</span>
+        <div class="panel-head">
+          <h2 id="pTitle">Reclaiming the Path</h2>
+          <span class="kind" id="pKind">ENTRY 03 · 33XO</span>
+        </div>
+        <div class="stage" id="stage"></div>
+      </section>
+      <svg class="schem" viewBox="0 0 520 190" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M20 58h34l4-6 6 12 6-12 6 12 6-12 4 6h40"/>
+          <path d="M20 112h34l4-6 6 12 6-12 6 12 6-12 4 6h40"/>
+          <path d="M126 46v100l70-50z"/>
+          <path d="M196 96h40M236 96v-70H104l4-6 6 12 6-12 6 12 6-12 4 6"/>
+          <path d="M116 26v32h10"/>
+          <path d="M100 112v34m-10 0h20m-15 5h10m-5 5h0"/>
+          <path d="M236 96h90v-48h40M326 96h40M326 96v48h40"/>
+          <rect x="370" y="30" width="54" height="138" rx="2"/>
+          <path d="M370 48h-4M370 96h-4M370 144h-4"/>
+        </g>
+        <g fill="currentColor">
+          <circle cx="236" cy="96" r="2.6"/><circle cx="326" cy="96" r="2.6"/><circle cx="20" cy="58" r="2.4"/><circle cx="20" cy="112" r="2.4"/>
+          <circle cx="386" cy="48" r="3" fill="none" stroke="currentColor"/><circle cx="408" cy="48" r="3" fill="none" stroke="currentColor"/>
+          <circle cx="386" cy="72" r="3" fill="none" stroke="currentColor"/><circle cx="408" cy="72" r="3" fill="none" stroke="currentColor"/>
+          <circle cx="386" cy="96" r="3" fill="none" stroke="currentColor"/><circle cx="408" cy="96" r="3" fill="none" stroke="currentColor"/>
+          <circle cx="386" cy="120" r="3" fill="none" stroke="currentColor"/><circle cx="408" cy="120" r="3" fill="none" stroke="currentColor"/>
+          <circle cx="386" cy="144" r="3" fill="none" stroke="currentColor"/><circle cx="408" cy="144" r="3" fill="none" stroke="currentColor"/>
+          <text x="20" y="50">AUDIO_IN L</text><text x="20" y="104">AUDIO_IN R</text>
+          <text x="133" y="71">−</text><text x="133" y="126">+</text><text x="150" y="20">FB 10K</text>
+          <text x="244" y="90">MIX_OUT</text><text x="397" y="22" text-anchor="middle">SKILLS</text><text x="397" y="182" text-anchor="middle">J1</text>
+          <text x="430" y="51">WWISE</text><text x="430" y="75">FMOD</text><text x="430" y="99">UE5</text><text x="430" y="123">C++</text><text x="430" y="147">C#</text>
+          <text x="330" y="44">SQL</text><text x="330" y="140">PYTHON</text>
+        </g>
+      </svg>
     </div>
-    <div>
-      <div class="footer-nav-lbl"><span data-en="Navigate" data-ja="ナビゲート">Navigate</span></div>
-      <ul class="footer-nav">
-        <li><a href="/index.html"><span>Library</span></a></li>
-        <li><a href="programming.html"><span>Programming</span></a></li>
-        <li><a href="art.html"><span>Artwork</span></a></li>
-        <li><a href="about.html"><span>Contact</span></a></li>
+  </div>
+
+  <div class="help">
+    <div class="rule" aria-hidden="true"></div>
+    <div class="help-row">
+      <span class="desc" id="desc">Entry 03: Reclaiming the Path.</span>
+      <span class="keys" aria-hidden="true">
+        <span><kbd>↑↓</kbd><span data-en="Select" data-ja="選択">Select</span></span>
+        <span><kbd>Enter</kbd><span data-en="Read" data-ja="読む">Read</span></span>
+        <span><kbd>Q</kbd><kbd>E</kbd><span data-en="Switch tab" data-ja="タブ切替">Switch tab</span></span>
+      </span>
+    </div>
+  </div>
+</div>
+
+<footer class="foot">
+  <div class="rule" aria-hidden="true"></div>
+  <div class="foot-row">
+    <div class="foot-brand">
+      <span class="foot-name scramble" data-en="C. Sai Hallie // Game Audio" data-ja="C. サイ・ハリー // ゲームオーディオ">C. Sai Hallie // Game Audio</span>
+      <span class="foot-note scramble" data-en="Music · Sound design · Wwise · FMOD · C++" data-ja="音楽 · サウンドデザイン · Wwise · FMOD · C++">Music · Sound design · Wwise · FMOD · C++</span>
+    </div>
+    <nav class="foot-nav" aria-label="Footer" data-label-en="Footer" data-label-ja="フッター">
+      <span class="foot-h" data-en="Navigate" data-ja="ナビゲート">Navigate</span>
+      <ul>
+        <li><a href="/index.html"><span data-en="Library" data-ja="ライブラリ">Library</span></a></li>
+        <li><a href="/src/programming.html"><span data-en="Programming" data-ja="プログラミング">Programming</span></a></li>
+        <li><a href="/src/art.html"><span data-en="Artwork" data-ja="アート">Artwork</span></a></li>
+        <li><a href="/src/blog.html"><span data-en="Journal" data-ja="ジャーナル">Journal</span></a></li>
+        <li><a href="/src/about.html"><span data-en="Contact" data-ja="コンタクト">Contact</span></a></li>
+      </ul>
+    </nav>
+    <div class="foot-social">
+      <span class="foot-h" data-en="Elsewhere" data-ja="リンク">Elsewhere</span>
+      <ul>
+        <li><a href="https://github.com/saiweekend" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/c-sai-hallie-1a1425195/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://on.soundcloud.com/dwBfF8ncvJ6WsNzp7" target="_blank" rel="noopener">SoundCloud</a></li>
+        <li><a href="https://instagram.com/saiweekend" target="_blank" rel="noopener">Instagram</a></li>
       </ul>
     </div>
   </div>
-  <div class="footer-bottom">
-    <div>UNIT <span class="lbl">CSH-AUDIO-01</span> // <span class="lbl">2025</span></div>
-    <div>SAIHALLIE.COM</div>
+  <div class="foot-bottom">
+    <span class="scramble" data-en="Unit CSH-AUDIO-01 // 2026" data-ja="ユニット CSH-AUDIO-01 // 2026">Unit CSH-AUDIO-01 // 2026</span>
+    <span class="scramble">saihallie.com</span>
   </div>
 </footer>
 
-<script src="main.js"></script>
+<script>
+window.NIER_PAGE = {
+  intro: false,
+  entries: [
+ {
+  "title": "Reclaiming the Path",
+  "titleJa": "道を取り戻す",
+  "year": "// 03",
+  "net": "ENTRY_03",
+  "kind": "ENTRY 03 · 33XO",
+  "kindJa": "エントリー 03 · 33XO",
+  "img": "/assets/img/artwork/web/blog-post.jpg",
+  "body": [
+   [
+    "In my early years I would participate in a myriad of different academic challenges and accelerations much to my dislike and discomfort, but I think becoming uncomfortable is the only true way to understand something. Yet, I hadn't figured out what I needed to understand.",
+    "幼い頃、私は数えきれないほどの学業のチャレンジや飛び級プログラムに参加していました。嫌で、居心地も悪かった。でも、居心地の悪さを経験することこそが、何かを本当に理解する唯一の方法だと思います。ただ、自分が何を理解すべきなのかは、まだ分かっていませんでした。"
+   ],
+   [
+    "Many times when I had my head down in a text book I would much rather be in a fantasy land pertaining to the newest show that I had watched that evening prior. Although cumbersome I found outlets through activities such as the arts and reading. I remember how much I used to read as a kid. Reading tales of far away lands today sound about as much as fiction as the stories themselves.",
+    "教科書に顔をうずめながら、前の晩に観たばかりの番組のファンタジーの世界にいたいと思うことが何度もありました。窮屈ではあったけれど、アートや読書のような活動に逃げ場を見つけました。子どもの頃、どれだけ本を読んでいたかを覚えています。遠い国の物語を読むことは、今では物語そのものと同じくらいフィクションのように聞こえます。"
+   ],
+   [
+    "Later my grandmother actually showed me the world wide web, and the lustrous world of video games. Her and I would often indulge ourselves in point-and-click mysteries. A childhood saturated with adventure often found through a story or a click — I think that is what I learned to understand, or so I thought.",
+    "その後、祖母がワールド・ワイド・ウェブと、きらびやかなビデオゲームの世界を教えてくれました。祖母と私は、よくポイント・アンド・クリックのミステリーに夢中になったものです。物語やクリックの先に冒険があふれていた子ども時代。それが、私が理解できるようになったことなのだと思います。少なくとも、そう思っていました。"
+   ],
+   [
+    "The overbearing guilt and responsibility of growing up in a traditional society where one is supposed to graduate from an institution, get a salary job, and have a family is just cliché. I think what I came to understand is how lonely I am for following a path that I never really decided fully for myself. I believe it is time to reclaim the future, my dreams, my ambition. What it means to be the architect of my own creation, and not destruction.",
+    "学校を卒業し、会社員になり、家庭を持つことが当然とされる伝統的な社会で育つことの、重くのしかかる罪悪感と責任。それはありふれた決まり文句にすぎません。私が理解したのは、自分で完全には決めていない道を歩んできたことが、どれほど孤独だったかということです。今こそ、未来を、夢を、野心を取り戻す時だと思います。破壊ではなく、自分自身の創造の設計者であるとはどういうことなのかを。"
+   ]
+  ],
+  "desc": "Entry 03: Reclaiming the Path.",
+  "descJa": "エントリー03：「道を取り戻す」。"
+ },
+ {
+  "title": "On Drums, China Poet, and April",
+  "titleJa": "ドラム、China Poet、そして4月",
+  "year": "// 02",
+  "net": "ENTRY_02",
+  "kind": "ENTRY 02 · 33XO",
+  "kindJa": "エントリー 02 · 33XO",
+  "img": "/assets/img/artwork/web/blog-post-02.jpg",
+  "body": [
+   [
+    "I had been experimenting with Imagiro and their whole line up of VST's since February. After my release of Alabaster I wanted to revisit making something more abridged, and decided to make an April project that would be my thesis on paper.",
+    "2月から、ImagiroのVSTのラインナップをいろいろと試していました。『Alabaster』をリリースした後、もっと短くまとまったものを作りたくなり、自分の論文のような位置づけの4月のプロジェクトを作ることにしました。"
+   ],
+   [
+    "Writing piano first has been a staple in my sound design. I usually process ping-pong delay alongside a secondary granularized version of the initial piano sketch that I write to give a nice feeling of enclosure with these melodies.",
+    "ピアノから書き始めるのは、私のサウンドデザインの定番です。最初に書いたピアノのスケッチに、ピンポンディレイと、グラニュラー処理したもう一つのバージョンを重ねて、メロディーに包み込まれるような感覚を出すことが多いです。"
+   ],
+   [
+    "The drums are always a struggle for me most of the time so I decided to hit up one of my producer friends for some advice. That's when I found the page China Poet on Instagram. The emphasis on melodrama is just the tip of the iceberg. Selectiveness is something that is obsessive when I hear this producer's sounds. Everything is crafted to support their sound, but enough so that each component has its own story, its own vitality, its own \"something special\".",
+    "ドラムはたいてい苦戦するので、プロデューサー仲間にアドバイスをもらうことにしました。そこでInstagramでChina Poetというページを見つけました。メロドラマ的な強調は氷山の一角にすぎません。このプロデューサーの音を聴くと、その取捨選択へのこだわりは執念に近いと感じます。すべてがサウンドを支えるように作り込まれていながら、一つひとつのパーツに独自の物語、生命力、「特別な何か」があるのです。"
+   ],
+   [
+    "I bought both of his kits, and I appreciate the \"Game Like\" presence. Similar to a game that builds stories and character with texture and selectiveness — isolation joined together in harmony. Alone in a room full of people. I am currently working on a new edition to my discography which will be a new drum kit called the \"coloring book\".",
+    "彼のキットを両方買いましたが、その「ゲームのような」存在感が気に入っています。質感と取捨選択で物語やキャラクターを作り上げるゲームのように、孤立したものたちが調和の中でつながっている。人であふれた部屋の中で、ひとりでいるような感覚です。現在、ディスコグラフィーに加える新作として、「coloring book」というドラムキットを制作中です。"
+   ]
+  ],
+  "desc": "Entry 02: On Drums, China Poet, and April.",
+  "descJa": "エントリー02：「ドラム、China Poet、そして4月」。"
+ },
+ {
+  "title": "Self Foundation",
+  "titleJa": "セルフ・ファウンデーション",
+  "year": "// 01",
+  "net": "ENTRY_01",
+  "kind": "ENTRY 01 · 33XO",
+  "kindJa": "エントリー 01 · 33XO",
+  "img": "/assets/img/artwork/web/blog-post-03.jpg",
+  "body": [
+   [
+    "What is a foundation? The literal diction is the lowest load-bearing part of a building, typically below ground level. But what happens when you put \"self\" in front of the word? Well — I believe you change its meaning entirely.",
+    "土台（ファウンデーション）とは何でしょうか。文字どおりの意味は、建物のいちばん下で荷重を支える部分で、ふつうは地面の下にあります。では、その前に「セルフ（自己）」を付けたらどうなるでしょう。私は、意味がまったく変わると思います。"
+   ],
+   [
+    "Putting yourself first is something I never thought of while making my music or doing anything artistically, but it is something I think more of now as I grow older. I always thought of my modalities as something that would be for the betterment of others, but I would soon be met with burnout, and disharmony from within myself.",
+    "音楽を作るときも、何か芸術的なことをするときも、自分を最優先にするなんて考えたこともありませんでした。でも年を重ねるにつれて、そのことをよく考えるようになりました。私はずっと、自分の表現は誰かのためになるものだと思っていましたが、やがて燃え尽きと、自分の内側の不協和に直面することになりました。"
+   ],
+   [
+    "I recently have been making shifts in my life, and I have realized that I wanted to be an educator. This way I can enrich those around me whilst still building my own self foundation. The literal diction of self foundation is \"a strong and positive sense of self to be a foundation for immunization against depression, but it is hard to build and maintain\".",
+    "最近、人生にいくつかの変化を起こし、自分は教育者になりたいのだと気づきました。そうすれば、自分自身の土台を築きながら、周りの人を豊かにすることができます。セルフ・ファウンデーションの文字どおりの意味は、「うつに対する免疫の土台となる、強く前向きな自己意識。ただし、築き、保ち続けるのは難しい」というものです。"
+   ],
+   [
+    "Any job of construction is hard to do alone, so I had to find builders with similar ideas of building a place void of oppressive and hedonistic prerogatives. These builders — for that I am grateful. They are the ones who help me lift pillars too heavy. Who know when it's time to rest, and when it's time to work. A community who puts themselves first but enriches others. A place where one can truly smile.",
+    "どんな建設の仕事も、一人でやるのは大変です。だから私は、抑圧的で快楽主義的な価値観のない場所を作ろうという、同じ考えを持つ仲間を見つける必要がありました。その仲間たちに、心から感謝しています。重すぎる柱を一緒に持ち上げてくれる人たち。休むべき時と、働くべき時を知っている人たち。自分を大切にしながら、他者も豊かにするコミュニティ。心から笑える場所です。"
+   ]
+  ],
+  "desc": "Entry 01: Self Foundation.",
+  "descJa": "エントリー01：「セルフ・ファウンデーション」。"
+ }
+],
+  stage(e, { T, esc }) {
+    const body = e.body.map(p => `<p>${esc(T(p[0], p[1]))}</p>`).join("") + `<div class="sig">エンドオブソロウ | Signed 33xo.</div>`;
+    return `<div class="proj post"><figure class="proj-art"><img src="${esc(e.img)}" alt="" loading="lazy"></figure><div class="proj-body">${body}</div></div>`;
+  },
+};
+</script>
+<script src="/src/nier.js"></script>
 </body>
 </html>

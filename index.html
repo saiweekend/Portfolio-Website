@@ -1,140 +1,462 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="page-library">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>C. Sai Hallie — Music Library</title>
-<meta name="description" content="Music library and audio work by C. Sai Hallie.">
-<link rel="stylesheet" href="dist/rodin.css">
-<link rel="stylesheet" href="src/style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title data-en="C. Sai Hallie — Library" data-ja="C. サイ・ハリー — ライブラリ">C. Sai Hallie — Library</title>
+<meta name="description" content="Music library and game audio work by C. Sai Hallie: sound programmer and technical sound designer (Wwise, FMOD, Unreal Engine, C++).">
+<meta name="theme-color" content="#d6d1ba">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@300;400;500&family=Share+Tech+Mono&display=swap">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="/dist/rodin.css">
+<link rel="stylesheet" href="/src/nier.css">
+<script>
+  try { if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("js-intro"); } catch (e) {}
+</script>
 </head>
 <body>
+<canvas id="gl" aria-hidden="true"></canvas>
 
-<!-- ── BOOT SCREEN (home only) ─────────────────────────────── -->
-<div id="boot" role="status" aria-live="polite">
-  <div class="boot-corner tl"></div>
-  <div class="boot-corner tr"></div>
-  <div class="boot-corner bl"></div>
-  <div class="boot-corner br"></div>
-  <div class="boot-log" id="bootLog"></div>
-  <div class="boot-logo">C. SAI HALLIE</div>
-  <div class="boot-sub">AUDIO LIBRARY // SYSTEM INIT</div>
-  <div class="boot-bar-wrap"><div class="boot-bar-fill" id="bootBar"></div></div>
-  <div class="boot-msg" id="bootMsg">INITIALIZING...</div>
+<div class="wrap">
+  <div class="strip">
+    <span class="who" data-en="C. Sai Hallie // Game Audio" data-ja="C. サイ・ハリー // ゲームオーディオ">C. Sai Hallie // Game Audio</span>
+    <span class="status">
+      <span class="loader" aria-hidden="true"><i style="--s:7px;--d:0s"></i><i style="--s:6px;--d:.1s"></i><i style="--s:5px;--d:.2s"></i><i style="--s:4px;--d:.3s"></i><i style="--s:3px;--d:.4s"></i></span>
+      <span class="online">CSH-AUDIO-01 <span data-en="Online" data-ja="オンライン">Online</span></span>
+      <button class="lang-toggle" id="lang" type="button" aria-label="日本語に切り替える"><span class="lang-option" data-lang="en">EN</span><span class="lang-sep" aria-hidden="true">/</span><span class="lang-option" data-lang="ja">日本語</span></button>
+    </span>
+  </div>
+
+  <div class="tabbar">
+    <div class="tabs-scroll">
+      <nav class="tabs" aria-label="Site sections" data-label-en="Site sections" data-label-ja="サイトメニュー">
+        <span class="hint-key" aria-hidden="true">Q</span>
+        <a class="tab" style="--i:0" href="/index.html" aria-current="page"><span class="ic"></span><span data-en="Library" data-ja="ライブラリ">Library</span></a>
+        <a class="tab" style="--i:1" href="/src/programming.html"><span class="ic"></span><span data-en="Programming" data-ja="プログラミング">Programming</span></a>
+        <a class="tab" style="--i:2" href="/src/art.html"><span class="ic"></span><span data-en="Artwork" data-ja="アート">Artwork</span></a>
+        <a class="tab" style="--i:3" href="/src/blog.html"><span class="ic"></span><span data-en="Journal" data-ja="ジャーナル">Journal</span></a>
+        <a class="tab" style="--i:4" href="/src/about.html"><span class="ic"></span><span data-en="Contact" data-ja="コンタクト">Contact</span></a>
+        <span class="hint-key" aria-hidden="true">E</span>
+      </nav>
+    </div>
+    <div class="rule" aria-hidden="true"></div>
+  </div>
+
+  <div class="title-row">
+    <h1 class="scramble" style="--fit:5.8" data-en="LIBRARY" data-ja="ライブラリ">LIBRARY</h1>
+    <span class="sub scramble" data-en="-Audio Log" data-ja="-オーディオログ">-Audio Log</span>
+  </div>
+
+  <div class="main">
+    <div class="left">
+      <div class="menu">
+        <div class="cursor" id="cursor" aria-hidden="true">
+          <svg viewBox="0 0 34 16"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 4h8M0 12h8M24 8h6"/><path d="M8 1.5v13L24 8z" style="fill:var(--paper-hi)"/><path d="M10.2 4h3M10.2 12h3M11.7 10.5v3"/></g><circle cx="31.5" cy="8" r="2.2" style="fill:var(--accent)"/></svg>
+        </div>
+        <ul class="list" id="list" aria-label="Audio entries" data-label-en="Audio entries" data-label-ja="オーディオ作品"></ul>
+      </div>
+      <div class="objective">
+        <span class="where">saihallie.com</span>
+        <span class="goal"><em data-en="[ Every step forward is one towards progress ] - #3A" data-ja="[ 一歩一歩が、前進への一歩 ] - #3A">[ Every step forward is one towards progress ] - #3A</em></span>
+        <p data-en="Sound programmer · Technical sound designer. Wwise, FMOD, Unreal Engine, C++." data-ja="サウンドプログラマー · テクニカルサウンドデザイナー。Wwise、FMOD、Unreal Engine、C++。">Sound programmer · Technical sound designer. Wwise, FMOD, Unreal Engine, C++.</p>
+        <div class="links">
+          <a class="btn" href="/assets/pdf/Sai_Hallie_Resume.pdf" target="_blank" rel="noopener" data-en="Resume" data-ja="履歴書">Resume</a>
+          <a class="btn" href="/src/about.html" data-en="Contact" data-ja="コンタクト">Contact</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="right">
+      <section class="panel" aria-live="polite">
+        <span class="net" id="pNet" aria-hidden="true">NET DEMO_REEL</span>
+        <div class="panel-head">
+          <h2 id="pTitle">Demo Reel</h2>
+          <span class="kind" id="pKind">VIDEO · YOUTUBE</span>
+        </div>
+        <div class="stage" id="stage"></div>
+      </section>
+      <svg class="schem" viewBox="0 0 520 190" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M20 58h34l4-6 6 12 6-12 6 12 6-12 4 6h40"/>
+          <path d="M20 112h34l4-6 6 12 6-12 6 12 6-12 4 6h40"/>
+          <path d="M126 46v100l70-50z"/>
+          <path d="M196 96h40M236 96v-70H104l4-6 6 12 6-12 6 12 6-12 4 6"/>
+          <path d="M116 26v32h10"/>
+          <path d="M100 112v34m-10 0h20m-15 5h10m-5 5h0"/>
+          <path d="M236 96h90v-48h40M326 96h40M326 96v48h40"/>
+          <rect x="370" y="30" width="54" height="138" rx="2"/>
+          <path d="M370 48h-4M370 96h-4M370 144h-4"/>
+        </g>
+        <g fill="currentColor">
+          <circle cx="236" cy="96" r="2.6"/><circle cx="326" cy="96" r="2.6"/><circle cx="20" cy="58" r="2.4"/><circle cx="20" cy="112" r="2.4"/>
+          <circle cx="386" cy="48" r="3" fill="none" stroke="currentColor"/><circle cx="408" cy="48" r="3" fill="none" stroke="currentColor"/>
+          <circle cx="386" cy="72" r="3" fill="none" stroke="currentColor"/><circle cx="408" cy="72" r="3" fill="none" stroke="currentColor"/>
+          <circle cx="386" cy="96" r="3" fill="none" stroke="currentColor"/><circle cx="408" cy="96" r="3" fill="none" stroke="currentColor"/>
+          <circle cx="386" cy="120" r="3" fill="none" stroke="currentColor"/><circle cx="408" cy="120" r="3" fill="none" stroke="currentColor"/>
+          <circle cx="386" cy="144" r="3" fill="none" stroke="currentColor"/><circle cx="408" cy="144" r="3" fill="none" stroke="currentColor"/>
+          <text x="20" y="50">AUDIO_IN L</text><text x="20" y="104">AUDIO_IN R</text>
+          <text x="133" y="71">−</text><text x="133" y="126">+</text><text x="150" y="20">FB 10K</text>
+          <text x="244" y="90">MIX_OUT</text><text x="397" y="22" text-anchor="middle">SKILLS</text><text x="397" y="182" text-anchor="middle">J1</text>
+          <text x="430" y="51">WWISE</text><text x="430" y="75">FMOD</text><text x="430" y="99">UE5</text><text x="430" y="123">C++</text><text x="430" y="147">C#</text>
+          <text x="330" y="44">SQL</text><text x="330" y="140">PYTHON</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="help">
+    <div class="rule" aria-hidden="true"></div>
+    <div class="help-row">
+      <span class="desc" id="desc">Watch the 2026 demo reel.</span>
+      <span class="keys" aria-hidden="true">
+        <span><kbd>↑↓</kbd><span data-en="Select" data-ja="選択">Select</span></span>
+        <span><kbd>Enter</kbd><span data-en="Play" data-ja="再生">Play</span></span>
+        <span><kbd>Q</kbd><kbd>E</kbd><span data-en="Switch tab" data-ja="タブ切替">Switch tab</span></span>
+      </span>
+    </div>
+  </div>
 </div>
 
-<!-- ── NAV ─────────────────────────────────────────────────── -->
-<nav class="top">
-  <div class="nav-id"><span class="lbl">ID:</span>CSH-AUDIO-01</div>
-  <ul class="nav-links">
-    <li><a href="index.html" class="current" data-en="Library" data-ja="ライブラリ">Library</a></li>
-    <li><a href="/src/programming.html" data-en="Programming" data-ja="プログラミング">Programming</a></li>
-    <li><a href="/src/art.html" data-en="Artwork" data-ja="アート">Artwork</a></li>
-    <li><a href="/src/blog.html" data-en="Journal" data-ja="ジャーナル">Journal</a></li>
-    <li><a href="/src/about.html" data-en="Contact" data-ja="コンタクト">Contact</a></li>
-  </ul>
-  <button class="lang-toggle" aria-label="Toggle language" type="button">
-    <span class="lang-option" data-lang="en">EN</span>
-    <span class="lang-sep">/</span>
-    <span class="lang-option" data-lang="ja">日本語</span>
-  </button>
-  <div class="nav-ver">v2.0 // 2025</div>
-</nav>
-
-<!-- ── MUSIC LIBRARY ───────────────────────────────────────── -->
-<main class="home-inner">
-
-  <!-- Left: track list -->
-  <aside class="track-list">
-    <div class="track-list-head">Field Audio Log</div>
-    <div class="track-list-head-sub">Select entry to establish playback</div>
-    <ul id="trackList"></ul>
-  </aside>
-
-  <!-- Right: embed viewer -->
-  <section class="embed-viewer">
-    <div class="embed-head">
-      <div class="embed-title" id="embedTitle">SELECT ENTRY</div>
-      <div class="embed-label"><span data-en="AUDIO SYSTEM ACTIVE" data-ja="音声システム作動中">AUDIO SYSTEM ACTIVE</span></div>
+<footer class="foot">
+  <div class="rule" aria-hidden="true"></div>
+  <div class="foot-row">
+    <div class="foot-brand">
+      <span class="foot-name scramble" data-en="C. Sai Hallie // Game Audio" data-ja="C. サイ・ハリー // ゲームオーディオ">C. Sai Hallie // Game Audio</span>
+      <span class="foot-note scramble" data-en="Music · Sound design · Wwise · FMOD · C++" data-ja="音楽 · サウンドデザイン · Wwise · FMOD · C++">Music · Sound design · Wwise · FMOD · C++</span>
     </div>
-    <div id="embedContent"></div>
-    <div class="home-quote">「Every step forward is one towards progress.」 #3A</div>
-  </section>
-
-</main>
-
-<!-- ── FOOTER (links to the 4 other pages) ─────────────────── -->
-<footer class="main">
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <div class="footer-quote">C. SAI HALLIE // AUDIO DESIGNER</div>
-      <div class="footer-note">MUSIC · SOUND DESIGN · WWISE · FMOD</div>
-    </div>
-    <div>
-      <div class="footer-nav-lbl"><span data-en="Navigate" data-ja="ナビゲート">Navigate</span></div>
-      <ul class="footer-nav">
-        <li><a href="/src/programming.html"><span>Programming</span></a></li>
-        <li><a href="/src/art.html"><span>Artwork</span></a></li>
-        <li><a href="/src/blog.html"><span>Journal</span></a></li>
-        <li><a href="/src/about.html"><span>Contact</span></a></li>
+    <nav class="foot-nav" aria-label="Footer" data-label-en="Footer" data-label-ja="フッター">
+      <span class="foot-h" data-en="Navigate" data-ja="ナビゲート">Navigate</span>
+      <ul>
+        <li><a href="/index.html"><span data-en="Library" data-ja="ライブラリ">Library</span></a></li>
+        <li><a href="/src/programming.html"><span data-en="Programming" data-ja="プログラミング">Programming</span></a></li>
+        <li><a href="/src/art.html"><span data-en="Artwork" data-ja="アート">Artwork</span></a></li>
+        <li><a href="/src/blog.html"><span data-en="Journal" data-ja="ジャーナル">Journal</span></a></li>
+        <li><a href="/src/about.html"><span data-en="Contact" data-ja="コンタクト">Contact</span></a></li>
+      </ul>
+    </nav>
+    <div class="foot-social">
+      <span class="foot-h" data-en="Elsewhere" data-ja="リンク">Elsewhere</span>
+      <ul>
+        <li><a href="https://github.com/saiweekend" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/c-sai-hallie-1a1425195/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://on.soundcloud.com/dwBfF8ncvJ6WsNzp7" target="_blank" rel="noopener">SoundCloud</a></li>
+        <li><a href="https://instagram.com/saiweekend" target="_blank" rel="noopener">Instagram</a></li>
       </ul>
     </div>
   </div>
-  <div class="footer-bottom">
-    <div>UNIT <span class="lbl">CSH-AUDIO-01</span> // <span class="lbl">2025</span></div>
-    <div>SAIHALLIE.COM</div>
+  <div class="foot-bottom">
+    <span class="scramble" data-en="Unit CSH-AUDIO-01 // 2026" data-ja="ユニット CSH-AUDIO-01 // 2026">Unit CSH-AUDIO-01 // 2026</span>
+    <span class="scramble">saihallie.com</span>
   </div>
 </footer>
 
-
-<script src="/src/main.js"></script>
 <script>
-/* ── TRACK DATA (from original script.js) ─────────────────── */
-const tracks=[
-  {id:14,title:"2026 · DEMO REEL",embed:`<iframe width="100%" height="640" <iframe width="560" height="315" src="https://www.youtube.com/embed/nOACSBq7t6o?si=66HppHI3hNvNhFxs" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`},
-  {id:13,title:"2026 · THIS IS ALL I KNOW_(RG_VOX_RE)",embed:`<iframe width="100%" height="300" scrolling="no" frameborder="no" allow="autoplay; encrypted-media" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2401266510&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true"></iframe><div style="font-size: 10px; color: #cccccc;line-break: anywhere;word-break: normal;overflow: hidden;white-space: nowrap;text-overflow: ellipsis; font-family: Interstate,Lucida Grande,Lucida Sans Unicode,Lucida Sans,Garuda,Verdana,Tahoma,sans-serif;font-weight: 100;"><a href="https://soundcloud.com/knd2" title="fua" target="_blank" style="color: #cccccc; text-decoration: none;">fua</a> · <a href="https://soundcloud.com/knd2/this-is-all-i-know-wav" title="THIS IS ALL I KNOW_(RG_VOX_RE)" target="_blank" style="color: #cccccc; text-decoration: none;">THIS IS ALL I KNOW_(RG_VOX_RE)</a></div>`},
-  {id:12,title:"2026 · SEE THROUGH",embed:`<iframe width="100%" height="300" scrolling="no" frameborder="no" allow="autoplay; encrypted-media" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2392005009&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true"></iframe><div style="font-size: 10px; color: #cccccc;line-break: anywhere;word-break: normal;overflow: hidden;white-space: nowrap;text-overflow: ellipsis; font-family: Interstate,Lucida Grande,Lucida Sans Unicode,Lucida Sans,Garuda,Verdana,Tahoma,sans-serif;font-weight: 100;"><a href="https://soundcloud.com/knd2" title="fua" target="_blank" style="color: #cccccc; text-decoration: none;">fua</a> · <a href="https://soundcloud.com/knd2/see-through" title="SEE THROUGH" target="_blank" style="color: #cccccc; text-decoration: none;">SEE THROUGH</a></div>`},
-  {id:11,title:"2026 · WOULD YOU LOVE ME",embed:`<iframe width="100%" height="300" scrolling="no" frameborder="no" allow="autoplay; encrypted-media" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2341904348&color=%238a6c3a&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true"></iframe><img class="" src="/assets/img/audio/WYLM.jpg" alt="">`},
-  {id:10,title:"2026 · DAY CYCLE",embed:`<iframe style="border-radius:4px" src="https://open.spotify.com/embed/album/3xvcrul9WNHXusqOBLIatU?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe><img src="/assets/img/audio/daycycle.jpg" alt="">`},
-  {id:9,title:"2025 · ITSGO1NG2BE0K w/ RECYCLEXBIN",embed:`<iframe style="border-radius:4px" src="https://open.spotify.com/embed/track/4wki2cX85Gwe6DOttqGND9?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe><img src="/assets/img/audio/itsgoingtobeok.png" alt="">`},
-  {id:8,title:"2025 · FROM ME 2 U",embed:`<iframe style="border-radius:4px" src="https://open.spotify.com/embed/album/7yHay8Z6F7FxUi0PTACVie?utm_source=generator&theme=0" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe><img src="/assets/img/audio/Simon-Says-Spectorama.png" alt="">`},
-  {id:7,title:"2024 · ENSEMBLE",embed:`<iframe style="border-radius:4px" src="https://open.spotify.com/embed/album/6KpLoYJT82I5ZARDJIMNaJ?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe><img src="/assets/img/audio/ensemble.jpg" alt="">`},
-  {id:6,title:"2024 · ALABASTER & THE BASTARD SON",embed:`<iframe style="border-radius:4px" src="https://open.spotify.com/embed/album/04TAaaEhlxIMpEi5DdnhrM?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe><img src="/assets/img/audio/alabaster.jpg" alt="">`},
-  {id:5,title:"2024 · SEPTEMBER SOLOS",embed:`<iframe width="100%" height="300" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/1925227388&color=%238a6c3a&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true"></iframe>`},
-  {id:4,title:"2024 · APRIL SOLOS",embed:`<iframe width="100%" height="300" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/1814096934&color=%238a6c3a&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true"></iframe>`},
-  {id:3,title:"2023 · BREAK FROM GRACE",embed:`<iframe style="border-radius:4px" src="https://open.spotify.com/embed/album/1jSbvC2b2vZYEcpRCu6hqw?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe><img src="/assets/img/audio/breakfromgrace.jpg" alt="">`},
-  {id:2,title:"2021 · PAIN IN POETRY",embed:`<iframe style="border-radius:4px" src="https://open.spotify.com/embed/album/59N7fvQYTb8doHa6YKAtmo?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe><img src="/assets/img/audio/PART3!.jpg" alt="">`},
-  {id:1,title:"2024–2025 · COLLABORATIONS",embed:`
-    <iframe style="border-radius:4px" src="https://open.spotify.com/embed/track/0plHrAqS0VRyv9YBWxmq0s?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-    <iframe style="border-radius:4px" src="https://open.spotify.com/embed/track/5n27iCLIsotivPFdc53mCQ?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-    <iframe width="100%" height="300" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/2017635273&color=%238a6c3a&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true"></iframe>
-    <iframe width="100%" height="300" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/1975587043&color=%238a6c3a&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true"></iframe>
-    <iframe width="100%" height="300" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/1789433338&color=%238a6c3a&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true"></iframe>`},
-  {id:13,title:"MISC.",embed:`<a href="https://www.patreon.com/c/knd33xo" target="_blank" rel="noopener"><img src="/assets/img/audio/ilovethecoloringbook.png" alt="Patreon" style="max-width:100%;border:1px solid var(--border-dim);"></a>`}
-];
-
-function renderTracks(){
-  const ul=document.getElementById('trackList');
-  tracks.forEach((t,i)=>{
-    const li=document.createElement('li');
-    li.className='track-item';
-    li.innerHTML=`<span class="track-num">${String(i+1).padStart(2,'0')}</span><span>${t.title}</span>`;
-    li.addEventListener('click',()=>loadTrack(i));
-    ul.appendChild(li);
-  });
-}
-function loadTrack(idx){
-  document.querySelectorAll('.track-item').forEach((el,i)=>{
-    el.classList.toggle('active',i===idx);
-  });
-  document.getElementById('embedTitle').textContent=tracks[idx].title;
-  document.getElementById('embedContent').innerHTML=tracks[idx].embed;
-}
-document.addEventListener('DOMContentLoaded',()=>{
-  renderTracks();
-  loadTrack(0);
-});
+window.NIER_PAGE = {
+  intro: true,
+  entries: [
+ {
+  "title": "Demo Reel",
+  "year": "2026",
+  "kind": "VIDEO · YOUTUBE",
+  "kindJa": "映像 · YOUTUBE",
+  "media": [
+   [
+    "yt",
+    "nOACSBq7t6o"
+   ]
+  ],
+  "link": "https://www.youtube.com/watch?v=nOACSBq7t6o",
+  "platform": "YouTube",
+  "desc": "Watch the 2026 demo reel.",
+  "descJa": "2026年のデモリールをご覧ください。",
+  "player": true
+ },
+ {
+  "title": "This Is All I Know (RG_VOX_RE)",
+  "year": "2026",
+  "kind": "TRACK · SOUNDCLOUD",
+  "media": [
+   [
+    "sc",
+    "soundcloud%253Atracks%253A2401266510"
+   ]
+  ],
+  "link": "https://soundcloud.com/knd2/this-is-all-i-know-wav",
+  "platform": "SoundCloud",
+  "desc": "Listen to This Is All I Know (RG_VOX_RE) (2026) on SoundCloud.",
+  "descJa": "This Is All I Know (RG_VOX_RE)（2026）をSoundCloudで聴く。",
+  "kindJa": "楽曲 · SOUNDCLOUD",
+  "player": true
+ },
+ {
+  "title": "See Through",
+  "year": "2026",
+  "kind": "TRACK · SOUNDCLOUD",
+  "media": [
+   [
+    "sc",
+    "soundcloud%253Atracks%253A2392005009"
+   ]
+  ],
+  "link": "https://soundcloud.com/knd2/see-through",
+  "platform": "SoundCloud",
+  "desc": "Listen to See Through (2026) on SoundCloud.",
+  "descJa": "See Through（2026）をSoundCloudで聴く。",
+  "kindJa": "楽曲 · SOUNDCLOUD",
+  "player": true
+ },
+ {
+  "title": "Would You Love Me",
+  "year": "2026",
+  "kind": "TRACK · SOUNDCLOUD",
+  "media": [
+   [
+    "sc",
+    "soundcloud%253Atracks%253A2341904348"
+   ]
+  ],
+  "link": "https://on.soundcloud.com/dwBfF8ncvJ6WsNzp7",
+  "platform": "SoundCloud",
+  "cover": "/assets/img/audio/WYLM.jpg",
+  "desc": "Listen to Would You Love Me (2026) on SoundCloud.",
+  "descJa": "Would You Love Me（2026）をSoundCloudで聴く。",
+  "kindJa": "楽曲 · SOUNDCLOUD",
+  "player": true
+ },
+ {
+  "title": "Day Cycle",
+  "year": "2026",
+  "kind": "ALBUM · SPOTIFY",
+  "media": [
+   [
+    "sp",
+    "album/3xvcrul9WNHXusqOBLIatU"
+   ]
+  ],
+  "link": "https://open.spotify.com/album/3xvcrul9WNHXusqOBLIatU",
+  "platform": "Spotify",
+  "cover": "/assets/img/audio/daycycle.jpg",
+  "desc": "Listen to Day Cycle (2026) on Spotify.",
+  "descJa": "Day Cycle（2026）をSpotifyで聴く。",
+  "kindJa": "アルバム · SPOTIFY",
+  "player": true
+ },
+ {
+  "title": "ITSGO1NG2BE0K w/ RECYCLEXBIN",
+  "year": "2025",
+  "kind": "TRACK · SPOTIFY",
+  "media": [
+   [
+    "sp",
+    "track/4wki2cX85Gwe6DOttqGND9"
+   ]
+  ],
+  "link": "https://open.spotify.com/track/4wki2cX85Gwe6DOttqGND9",
+  "platform": "Spotify",
+  "cover": "/assets/img/audio/itsgoingtobeok.png",
+  "desc": "Listen to ITSGO1NG2BE0K w/ RECYCLEXBIN (2025) on Spotify.",
+  "descJa": "ITSGO1NG2BE0K w/ RECYCLEXBIN（2025）をSpotifyで聴く。",
+  "kindJa": "楽曲 · SPOTIFY",
+  "player": true
+ },
+ {
+  "title": "From Me 2 U",
+  "year": "2025",
+  "kind": "ALBUM · SPOTIFY",
+  "media": [
+   [
+    "sp",
+    "album/7yHay8Z6F7FxUi0PTACVie"
+   ]
+  ],
+  "link": "https://open.spotify.com/album/7yHay8Z6F7FxUi0PTACVie",
+  "platform": "Spotify",
+  "cover": "/assets/img/audio/Simon-Says-Spectorama.png",
+  "desc": "Listen to From Me 2 U (2025) on Spotify.",
+  "descJa": "From Me 2 U（2025）をSpotifyで聴く。",
+  "kindJa": "アルバム · SPOTIFY",
+  "player": true
+ },
+ {
+  "title": "Ensemble",
+  "year": "2024",
+  "kind": "ALBUM · SPOTIFY",
+  "media": [
+   [
+    "sp",
+    "album/6KpLoYJT82I5ZARDJIMNaJ"
+   ]
+  ],
+  "link": "https://open.spotify.com/album/6KpLoYJT82I5ZARDJIMNaJ",
+  "platform": "Spotify",
+  "cover": "/assets/img/audio/ensemble.jpg",
+  "desc": "Listen to Ensemble (2024) on Spotify.",
+  "descJa": "Ensemble（2024）をSpotifyで聴く。",
+  "kindJa": "アルバム · SPOTIFY",
+  "player": true
+ },
+ {
+  "title": "Alabaster & The Bastard Son",
+  "year": "2024",
+  "kind": "ALBUM · SPOTIFY",
+  "media": [
+   [
+    "sp",
+    "album/04TAaaEhlxIMpEi5DdnhrM"
+   ]
+  ],
+  "link": "https://open.spotify.com/album/04TAaaEhlxIMpEi5DdnhrM",
+  "platform": "Spotify",
+  "cover": "/assets/img/audio/alabaster.jpg",
+  "desc": "Listen to Alabaster & The Bastard Son (2024) on Spotify.",
+  "descJa": "Alabaster & The Bastard Son（2024）をSpotifyで聴く。",
+  "kindJa": "アルバム · SPOTIFY",
+  "player": true
+ },
+ {
+  "title": "September Solos",
+  "year": "2024",
+  "kind": "TRACK · SOUNDCLOUD",
+  "media": [
+   [
+    "sc",
+    "1925227388"
+   ]
+  ],
+  "link": "https://on.soundcloud.com/dwBfF8ncvJ6WsNzp7",
+  "platform": "SoundCloud",
+  "desc": "Listen to September Solos (2024) on SoundCloud.",
+  "descJa": "September Solos（2024）をSoundCloudで聴く。",
+  "kindJa": "楽曲 · SOUNDCLOUD",
+  "player": true
+ },
+ {
+  "title": "April Solos",
+  "year": "2024",
+  "kind": "TRACK · SOUNDCLOUD",
+  "media": [
+   [
+    "sc",
+    "1814096934"
+   ]
+  ],
+  "link": "https://on.soundcloud.com/dwBfF8ncvJ6WsNzp7",
+  "platform": "SoundCloud",
+  "desc": "Listen to April Solos (2024) on SoundCloud.",
+  "descJa": "April Solos（2024）をSoundCloudで聴く。",
+  "kindJa": "楽曲 · SOUNDCLOUD",
+  "player": true
+ },
+ {
+  "title": "Break From Grace",
+  "year": "2023",
+  "kind": "ALBUM · SPOTIFY",
+  "media": [
+   [
+    "sp",
+    "album/1jSbvC2b2vZYEcpRCu6hqw"
+   ]
+  ],
+  "link": "https://open.spotify.com/album/1jSbvC2b2vZYEcpRCu6hqw",
+  "platform": "Spotify",
+  "cover": "/assets/img/audio/breakfromgrace.jpg",
+  "desc": "Listen to Break From Grace (2023) on Spotify.",
+  "descJa": "Break From Grace（2023）をSpotifyで聴く。",
+  "kindJa": "アルバム · SPOTIFY",
+  "player": true
+ },
+ {
+  "title": "Pain in Poetry",
+  "year": "2021",
+  "kind": "ALBUM · SPOTIFY",
+  "media": [
+   [
+    "sp",
+    "album/59N7fvQYTb8doHa6YKAtmo"
+   ]
+  ],
+  "link": "https://open.spotify.com/album/59N7fvQYTb8doHa6YKAtmo",
+  "platform": "Spotify",
+  "cover": "/assets/img/audio/PART3!.jpg",
+  "desc": "Listen to Pain in Poetry (2021) on Spotify.",
+  "descJa": "Pain in Poetry（2021）をSpotifyで聴く。",
+  "kindJa": "アルバム · SPOTIFY",
+  "player": true
+ },
+ {
+  "title": "Collaborations",
+  "year": "24–25",
+  "kind": "5 TRACKS",
+  "kindJa": "5曲",
+  "media": [
+   [
+    "sp",
+    "track/0plHrAqS0VRyv9YBWxmq0s"
+   ],
+   [
+    "sp",
+    "track/5n27iCLIsotivPFdc53mCQ"
+   ],
+   [
+    "sc",
+    "2017635273"
+   ],
+   [
+    "sc",
+    "1975587043"
+   ],
+   [
+    "sc",
+    "1789433338"
+   ]
+  ],
+  "link": "https://open.spotify.com/track/0plHrAqS0VRyv9YBWxmq0s",
+  "platform": "Spotify and SoundCloud",
+  "platformJa": "SpotifyとSoundCloud",
+  "desc": "Listen to collaborations from 2024 and 2025.",
+  "descJa": "2024〜2025年のコラボ作品を聴く。",
+  "player": true
+ },
+ {
+  "title": "Misc.",
+  "year": "",
+  "kind": "PATREON",
+  "media": [],
+  "link": "https://www.patreon.com/c/knd33xo",
+  "platform": "Patreon",
+  "cover": "/assets/img/audio/ilovethecoloringbook.png",
+  "desc": "Support new releases and drum kits on Patreon.",
+  "descJa": "Patreonで新作とドラムキットを応援できます。",
+  "kindJa": "PATREON",
+  "player": false
+ }
+],
+  stage(e, { LIVE, T, esc }) {
+    const cover = e.cover ? `<figure class="cover"><img src="${esc(e.cover)}" alt="${esc(e.title)}" loading="lazy"></figure>` : "";
+    if (!e.media.length) {
+      return `<a class="misc-art" href="${esc(e.link)}" target="_blank" rel="noopener"><img src="${esc(e.cover)}" alt="Patreon" loading="lazy"></a>` +
+        `<div class="proj-actions" style="justify-content:center"><a class="btn" href="${esc(e.link)}" target="_blank" rel="noopener">${T("Open Patreon", "Patreonを開く")} ↗</a></div>`;
+    }
+    if (LIVE) {
+      const t = esc(e.title);
+      const one = ([type, id]) =>
+        type === "yt" ? `<iframe class="yt" src="https://www.youtube.com/embed/${id}" title="${t}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`
+        : type === "sp" ? `<iframe class="sp" src="https://open.spotify.com/embed/${id}?utm_source=generator&theme=0" title="${t}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`
+        : `<iframe class="sc" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/${id}&color=%234b483e&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=true" title="${t}" allow="autoplay" loading="lazy"></iframe>`;
+      const players = e.media.length > 1 ? `<div class="multi">${e.media.map(one).join("")}</div>` : one(e.media[0]);
+      return cover ? `<div class="with-cover"><div>${players}</div>${cover}</div>` : players;
+    }
+    const pf = esc(e.platform.split(" ")[0]);
+    return `<div class="ph">${cover || '<div class="mark" aria-hidden="true"></div>'}<p>${T(`The ${esc(e.platform)} player loads here on saihallie.com.`, `saihallie.comでは、ここに${esc(e.platformJa || e.platform)}のプレーヤーが表示されます。`)}</p>` +
+      `<a class="btn" href="${esc(e.link)}" target="_blank" rel="noopener">${T("Open on " + pf, pf + "で開く")} ↗</a></div>`;
+  },
+};
 </script>
-
+<script src="/src/nier.js"></script>
 </body>
 </html>

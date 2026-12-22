@@ -1,190 +1,353 @@
 <!DOCTYPE html>
-<html lang="en">
-<link rel="icon" "href="/assets/img/favicon.png">
+<html lang="en" class="page-contact">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>C. Sai Hallie — Contact</title>
-<meta name="description" content="About C. Sai Hallie · audio designer, sound engineer, and creative programmer.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title data-en="C. Sai Hallie — Contact" data-ja="C. サイ・ハリー — コンタクト">C. Sai Hallie — Contact</title>
+<meta name="description" content="Contact C. Sai Hallie, audio designer and sound programmer: email, GitHub, LinkedIn, SoundCloud and more.">
+<meta name="theme-color" content="#d6d1ba">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@300;400;500&family=Share+Tech+Mono&display=swap">
 <link rel="stylesheet" href="/dist/rodin.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="/src/nier.css">
+<script>
+  try { if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("js-intro"); } catch (e) {}
+</script>
 </head>
 <body>
+<canvas id="gl" aria-hidden="true"></canvas>
 
-<!-- ── NAV ─────────────────────────────────────────────────── -->
-<nav class="top">
-  <div class="nav-id"><span class="lbl">ID:</span>CSH-AUDIO-01</div>
-  <ul class="nav-links">
-    <li><a href="/index.html" data-en="Library" data-ja="ライブラリ">Library</a></li>
-    <li><a href="/src/programming.html" data-en="Programming" data-ja="プログラミング">Programming</a></li>
-    <li><a href="/src/art.html" data-en="Artwork" data-ja="アート">Artwork</a></li>
-    <li><a href="/src/blog.html" data-en="Journal" data-ja="ジャーナル">Journal</a></li>
-    <li><a href="/src/about.html" class="current" data-en="Contact" data-ja="コンタクト">Contact</a></li>
-  </ul>
-  <button class="lang-toggle" aria-label="Toggle language" type="button">
-    <span class="lang-option" data-lang="en">EN</span>
-    <span class="lang-sep">/</span>
-    <span class="lang-option" data-lang="ja">日本語</span>
-  </button>
-  <div class="nav-ver">v2.0 // 2025</div>
-</nav>
-
-<!-- ── PAGE HEAD ───────────────────────────────────────────── -->
-<header class="page-head">
-  <div class="container page-head-inner">
-    <div class="page-eyebrow"><span data-en="Sector 05 // Establish Link" data-ja="セクター 05 // 接続確立">Sector 05 // Establish Link</span></div>
-    <h1 class="page-title scramble"><span class="accent">/</span><span data-en="Contact" data-ja="コンタクト"> Contact </span></h1>
-    <div class="page-sub"><span data-en="Sai Hallie · Audio Designer" data-ja="サイ・ハリー · オーディオデザイナー">Sai Hallie · Audio Designer</span></div>
+<div class="wrap">
+  <div class="strip">
+    <span class="who" data-en="C. Sai Hallie // Game Audio" data-ja="C. サイ・ハリー // ゲームオーディオ">C. Sai Hallie // Game Audio</span>
+    <span class="status">
+      <span class="loader" aria-hidden="true"><i style="--s:7px;--d:0s"></i><i style="--s:6px;--d:.1s"></i><i style="--s:5px;--d:.2s"></i><i style="--s:4px;--d:.3s"></i><i style="--s:3px;--d:.4s"></i></span>
+      <span class="online">CSH-AUDIO-01 <span data-en="Online" data-ja="オンライン">Online</span></span>
+      <button class="lang-toggle" id="lang" type="button" aria-label="日本語に切り替える"><span class="lang-option" data-lang="en">EN</span><span class="lang-sep" aria-hidden="true">/</span><span class="lang-option" data-lang="ja">日本語</span></button>
+    </span>
   </div>
-</header>
 
-<main>
-  <div class="container">
+  <div class="tabbar">
+    <div class="tabs-scroll">
+      <nav class="tabs" aria-label="Site sections" data-label-en="Site sections" data-label-ja="サイトメニュー">
+        <span class="hint-key" aria-hidden="true">Q</span>
+        <a class="tab" style="--i:0" href="/index.html"><span class="ic"></span><span data-en="Library" data-ja="ライブラリ">Library</span></a>
+        <a class="tab" style="--i:1" href="/src/programming.html"><span class="ic"></span><span data-en="Programming" data-ja="プログラミング">Programming</span></a>
+        <a class="tab" style="--i:2" href="/src/art.html"><span class="ic"></span><span data-en="Artwork" data-ja="アート">Artwork</span></a>
+        <a class="tab" style="--i:3" href="/src/blog.html"><span class="ic"></span><span data-en="Journal" data-ja="ジャーナル">Journal</span></a>
+        <a class="tab" style="--i:4" href="/src/about.html" aria-current="page"><span class="ic"></span><span data-en="Contact" data-ja="コンタクト">Contact</span></a>
+        <span class="hint-key" aria-hidden="true">E</span>
+      </nav>
+    </div>
+    <div class="rule" aria-hidden="true"></div>
+  </div>
 
-    <div class="about-wrap reveal">
+  <div class="title-row">
+    <h1 class="scramble" style="--fit:6.4" data-en="CONTACT" data-ja="コンタクト">CONTACT</h1>
+    <span class="sub scramble" data-en="-Establish Link" data-ja="-接続確立">-Establish Link</span>
+  </div>
 
-      <!-- Portrait -->
-      <div class="about-portrait">
-        <div class="corner tl"></div>
-        <div class="corner tr"></div>
-        <div class="corner bl"></div>
-        <div class="corner br"></div>
-        <img src="/assets/img/aboutme.jpg" alt="C. Sai Hallie"
-             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-        <div style="display:none;aspect-ratio:1;background:var(--panel);align-items:center;justify-content:center;font-family:var(--mono);font-size:0.7rem;color:var(--muted);letter-spacing:0.2em;">
-          [ PORTRAIT ]
+  <div class="main">
+    <div class="left">
+      <div class="menu">
+        <div class="cursor" id="cursor" aria-hidden="true">
+          <svg viewBox="0 0 34 16"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 4h8M0 12h8M24 8h6"/><path d="M8 1.5v13L24 8z" style="fill:var(--paper-hi)"/><path d="M10.2 4h3M10.2 12h3M11.7 10.5v3"/></g><circle cx="31.5" cy="8" r="2.2" style="fill:var(--accent)"/></svg>
         </div>
-        <div class="about-portrait-tag">Unit CSH-01 // Verified</div>
+        <ul class="list" id="list" aria-label="Contact channels" data-label-en="Contact channels" data-label-ja="連絡先"></ul>
       </div>
-
-      <!-- Bio panel -->
-      <div class="about-panel">
-        <div class="about-panel-head">Personal Log</div>
-        <div class="about-bio">
-          <p>
-            Welcome to my creative corner. My name is Sai — an audio designer with a focus on
-            game audio implementation, sound design, and music production. Alongside my expertise
-            in sound, I specialize in game programming, particularly in tools development for audio pipelines.
-          </p>
-          <p>
-            Currently I'm delving into the intricacies of Japanese, aiming for proficiency
-            beyond the N3 level. Driven by boundless creativity, I revel in crafting immersive
-            experiences where every sound and detail matters.
-          </p>
-          <p>
-            Drawing inspiration from my environment, I continuously seek to elevate industry
-            standards — from the first Wwise event call to the final mastered mix. Join me on
-            this journey of exploration and innovation.
-          </p>
-          <div class="about-tag">「Every step forward is one towards progress.」 #3A</div>
+      <div class="objective">
+        <span class="where">saihallie.com</span>
+        <span class="goal"><em data-en="[ Every step forward is one towards progress ] - #3A" data-ja="[ 一歩一歩が、前進への一歩 ] - #3A">[ Every step forward is one towards progress ] - #3A</em></span>
+        <p data-en="Audio designer · Game audio implementation, sound design and music production." data-ja="オーディオデザイナー · ゲームオーディオの実装、サウンドデザイン、音楽制作。">Audio designer · Game audio implementation, sound design and music production.</p>
+        <div class="links">
+          <a class="btn" href="/assets/pdf/Sai_Hallie_Resume.pdf" download data-en="Resume" data-ja="履歴書">Resume</a>
+          <a class="btn" href="mailto:knd.333xoxo@gmail.com" data-en="Email" data-ja="メール">Email</a>
         </div>
       </div>
-
     </div>
 
-    <!-- Contact grid -->
-    <div class="contact-block reveal">
-      <div class="contact-head">Direct Channels</div>
-      <div class="contact-grid">
-
-        <a href="mailto:knd.333xoxo@gmail.com" class="contact-cell">
-          <div class="contact-icon">✉</div>
-          <div class="contact-info">
-            <div class="contact-lbl">Email</div>
-            <div class="contact-val">knd.333xoxo@gmail.com</div>
-          </div>
-        </a>
-
-        <a href="tel:+19724085796" class="contact-cell">
-          <div class="contact-icon">✆</div>
-          <div class="contact-info">
-            <div class="contact-lbl">Direct</div>
-            <div class="contact-val">+1 (972) 408-5796</div>
-          </div>
-        </a>
-
-        <a href="https://on.soundcloud.com/dwBfF8ncvJ6WsNzp7" target="_blank" rel="noopener" class="contact-cell">
-          <div class="contact-icon">♪</div>
-          <div class="contact-info">
-            <div class="contact-lbl">SoundCloud</div>
-            <div class="contact-val">/knd2</div>
-          </div>
-        </a>
-
-        <a href="https://knd33xo.bandcamp.com/album/alabaster-the-bastard-son" target="_blank" rel="noopener" class="contact-cell">
-          <div class="contact-icon">◈</div>
-          <div class="contact-info">
-            <div class="contact-lbl">Bandcamp</div>
-            <div class="contact-val">knd33xo</div>
-          </div>
-        </a>
-
-        <a href="https://github.com/saiweekend" target="_blank" rel="noopener" class="contact-cell">
-          <div class="contact-icon">◇</div>
-          <div class="contact-info">
-            <div class="contact-lbl">GitHub</div>
-            <div class="contact-val">@saiweekend</div>
-          </div>
-        </a>
-
-        <a href="https://www.linkedin.com/in/c-sai-hallie-1a1425195/" target="_blank" rel="noopener" class="contact-cell">
-          <div class="contact-icon">◎</div>
-          <div class="contact-info">
-            <div class="contact-lbl">LinkedIn</div>
-            <div class="contact-val">C. Sai Hallie</div>
-          </div>
-        </a>
-
-        <a href="https://instagram.com/saiweekend" target="_blank" rel="noopener" class="contact-cell">
-          <div class="contact-icon">◐</div>
-          <div class="contact-info">
-            <div class="contact-lbl">Instagram</div>
-            <div class="contact-val">@saiweekend</div>
-          </div>
-        </a>
-
-        <a href="https://www.patreon.com/c/knd33xo" target="_blank" rel="noopener" class="contact-cell">
-          <div class="contact-icon">◑</div>
-          <div class="contact-info">
-            <div class="contact-lbl">Patreon</div>
-            <div class="contact-val">knd33xo</div>
-          </div>
-        </a>
-
-      </div>
-
-      <div style="margin-top:2rem;display:flex;gap:0.7rem;flex-wrap:wrap;">
-        <a href="/assets/pdf/Sai_Hallie_Resume.pdf" class="btn primary" download><span>↓ Download Resume</span></a>
-        <a href="mailto:knd.333xoxo@gmail.com" class="btn"><span>Send Transmission</span></a>
-      </div>
+    <div class="right">
+      <section class="panel" aria-live="polite">
+        <span class="net" id="pNet" aria-hidden="true">NET PERSONAL_LOG</span>
+        <div class="panel-head">
+          <h2 id="pTitle">Personal Log</h2>
+          <span class="kind" id="pKind">UNIT CSH-01 // VERIFIED</span>
+        </div>
+        <div class="stage" id="stage"></div>
+      </section>
+      <svg class="schem" viewBox="0 0 520 190" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M20 58h34l4-6 6 12 6-12 6 12 6-12 4 6h40"/>
+          <path d="M20 112h34l4-6 6 12 6-12 6 12 6-12 4 6h40"/>
+          <path d="M126 46v100l70-50z"/>
+          <path d="M196 96h40M236 96v-70H104l4-6 6 12 6-12 6 12 6-12 4 6"/>
+          <path d="M116 26v32h10"/>
+          <path d="M100 112v34m-10 0h20m-15 5h10m-5 5h0"/>
+          <path d="M236 96h90v-48h40M326 96h40M326 96v48h40"/>
+          <rect x="370" y="30" width="54" height="138" rx="2"/>
+          <path d="M370 48h-4M370 96h-4M370 144h-4"/>
+        </g>
+        <g fill="currentColor">
+          <circle cx="236" cy="96" r="2.6"/><circle cx="326" cy="96" r="2.6"/><circle cx="20" cy="58" r="2.4"/><circle cx="20" cy="112" r="2.4"/>
+          <circle cx="386" cy="48" r="3" fill="none" stroke="currentColor"/><circle cx="408" cy="48" r="3" fill="none" stroke="currentColor"/>
+          <circle cx="386" cy="72" r="3" fill="none" stroke="currentColor"/><circle cx="408" cy="72" r="3" fill="none" stroke="currentColor"/>
+          <circle cx="386" cy="96" r="3" fill="none" stroke="currentColor"/><circle cx="408" cy="96" r="3" fill="none" stroke="currentColor"/>
+          <circle cx="386" cy="120" r="3" fill="none" stroke="currentColor"/><circle cx="408" cy="120" r="3" fill="none" stroke="currentColor"/>
+          <circle cx="386" cy="144" r="3" fill="none" stroke="currentColor"/><circle cx="408" cy="144" r="3" fill="none" stroke="currentColor"/>
+          <text x="20" y="50">AUDIO_IN L</text><text x="20" y="104">AUDIO_IN R</text>
+          <text x="133" y="71">−</text><text x="133" y="126">+</text><text x="150" y="20">FB 10K</text>
+          <text x="244" y="90">MIX_OUT</text><text x="397" y="22" text-anchor="middle">SKILLS</text><text x="397" y="182" text-anchor="middle">J1</text>
+          <text x="430" y="51">WWISE</text><text x="430" y="75">FMOD</text><text x="430" y="99">UE5</text><text x="430" y="123">C++</text><text x="430" y="147">C#</text>
+          <text x="330" y="44">SQL</text><text x="330" y="140">PYTHON</text>
+        </g>
+      </svg>
     </div>
-
   </div>
-</main>
 
-<!-- ── FOOTER ──────────────────────────────────────────────── -->
-<footer class="main">
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <div class="footer-quote">「For any further inquiries please message me on my music pages.」</div>
-      <div class="footer-note"><span data-en="C. SAI HALLIE // AUDIO DESIGNER" data-ja="C. サイ・ハリー // オーディオデザイナー">C. SAI HALLIE // AUDIO DESIGNER</span></div>
+  <div class="help">
+    <div class="rule" aria-hidden="true"></div>
+    <div class="help-row">
+      <span class="desc" id="desc">Sai Hallie, audio designer: game audio implementation, sound design and music production.</span>
+      <span class="keys" aria-hidden="true">
+        <span><kbd>↑↓</kbd><span data-en="Select" data-ja="選択">Select</span></span>
+        <span><kbd>Enter</kbd><span data-en="Open" data-ja="開く">Open</span></span>
+        <span><kbd>Q</kbd><kbd>E</kbd><span data-en="Switch tab" data-ja="タブ切替">Switch tab</span></span>
+      </span>
     </div>
-    <div>
-      <div class="footer-nav-lbl"><span data-en="Navigate" data-ja="ナビゲート">Navigate</span></div>
-      <ul class="footer-nav">
-        <li><a href="/index.html"><span>Library</span></a></li>
-        <li><a href="/src/programming.html"><span>Programming</span></a></li>
-        <li><a href="/src/art.html"><span>Artwork</span></a></li>
-        <li><a href="/src/blog.html"><span>Journal</span></a></li>
+  </div>
+</div>
+
+<footer class="foot">
+  <div class="rule" aria-hidden="true"></div>
+  <div class="foot-row">
+    <div class="foot-brand">
+      <span class="foot-name scramble" data-en="C. Sai Hallie // Game Audio" data-ja="C. サイ・ハリー // ゲームオーディオ">C. Sai Hallie // Game Audio</span>
+      <span class="foot-note scramble" data-en="Music · Sound design · Wwise · FMOD · C++" data-ja="音楽 · サウンドデザイン · Wwise · FMOD · C++">Music · Sound design · Wwise · FMOD · C++</span>
+    </div>
+    <nav class="foot-nav" aria-label="Footer" data-label-en="Footer" data-label-ja="フッター">
+      <span class="foot-h" data-en="Navigate" data-ja="ナビゲート">Navigate</span>
+      <ul>
+        <li><a href="/index.html"><span data-en="Library" data-ja="ライブラリ">Library</span></a></li>
+        <li><a href="/src/programming.html"><span data-en="Programming" data-ja="プログラミング">Programming</span></a></li>
+        <li><a href="/src/art.html"><span data-en="Artwork" data-ja="アート">Artwork</span></a></li>
+        <li><a href="/src/blog.html"><span data-en="Journal" data-ja="ジャーナル">Journal</span></a></li>
+        <li><a href="/src/about.html"><span data-en="Contact" data-ja="コンタクト">Contact</span></a></li>
+      </ul>
+    </nav>
+    <div class="foot-social">
+      <span class="foot-h" data-en="Elsewhere" data-ja="リンク">Elsewhere</span>
+      <ul>
+        <li><a href="https://github.com/saiweekend" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/c-sai-hallie-1a1425195/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://on.soundcloud.com/dwBfF8ncvJ6WsNzp7" target="_blank" rel="noopener">SoundCloud</a></li>
+        <li><a href="https://instagram.com/saiweekend" target="_blank" rel="noopener">Instagram</a></li>
       </ul>
     </div>
   </div>
-  <div class="footer-bottom">
-    <div>UNIT <span class="lbl">CSH-AUDIO-01</span> // <span class="lbl">2025</span></div>
-    <div>SAIHALLIE.COM</div>
+  <div class="foot-bottom">
+    <span class="scramble" data-en="Unit CSH-AUDIO-01 // 2026" data-ja="ユニット CSH-AUDIO-01 // 2026">Unit CSH-AUDIO-01 // 2026</span>
+    <span class="scramble">saihallie.com</span>
   </div>
 </footer>
 
-<script src="/src/main.js"></script>
+<script>
+window.NIER_PAGE = {
+  intro: false,
+  entries: [
+ {
+  "title": "Personal Log",
+  "titleJa": "パーソナルログ",
+  "year": "BIO",
+  "yearJa": "経歴",
+  "net": "PERSONAL_LOG",
+  "kind": "UNIT CSH-01 // VERIFIED",
+  "kindJa": "ユニット CSH-01 // 認証済み",
+  "img": "/assets/img/artwork/web/aboutme.jpg",
+  "bio": [
+   [
+    "Welcome to my creative corner. My name is Sai — an audio designer with a focus on game audio implementation, sound design, and music production. Alongside my expertise in sound, I specialize in game programming, particularly in tools development for audio pipelines.",
+    "ようこそ、私のクリエイティブな空間へ。サイです。ゲームオーディオの実装、サウンドデザイン、音楽制作を中心に活動するオーディオデザイナーです。音の専門性に加えて、ゲームプログラミング、特にオーディオパイプライン向けのツール開発を得意としています。"
+   ],
+   [
+    "Currently I'm delving into the intricacies of Japanese, aiming for proficiency beyond the N3 level. Driven by boundless creativity, I revel in crafting immersive experiences where every sound and detail matters.",
+    "現在は日本語の奥深さに取り組んでいて、N3を超えるレベルを目指しています。尽きない創造力を原動力に、すべての音と細部が意味を持つ、没入感のある体験づくりを楽しんでいます。"
+   ],
+   [
+    "Drawing inspiration from my environment, I continuously seek to elevate industry standards — from the first Wwise event call to the final mastered mix. Join me on this journey of exploration and innovation.",
+    "身の回りの環境からインスピレーションを得て、最初のWwiseイベントの呼び出しから最終マスタリングまで、業界の水準を高め続けることを目指しています。探求と革新の旅に、ぜひご一緒ください。"
+   ]
+  ],
+  "desc": "Sai Hallie, audio designer: game audio implementation, sound design and music production.",
+  "descJa": "サイ・ハリー、オーディオデザイナー：ゲームオーディオの実装、サウンドデザイン、音楽制作。"
+ },
+ {
+  "title": "Email",
+  "titleJa": "メール",
+  "year": "✉",
+  "val": "knd.333xoxo@gmail.com",
+  "href": "mailto:knd.333xoxo@gmail.com",
+  "act": [
+   "Send email",
+   "メールを送る"
+  ],
+  "kind": "MAIL",
+  "kindJa": "メール",
+  "net": "EMAIL",
+  "desc": "Email: knd.333xoxo@gmail.com",
+  "descJa": "メール：knd.333xoxo@gmail.com",
+  "ext": false
+ },
+ {
+  "title": "Direct",
+  "titleJa": "電話",
+  "year": "✆",
+  "val": "+1 (972) 408-5796",
+  "href": "tel:+19724085796",
+  "act": [
+   "Call",
+   "電話をかける"
+  ],
+  "kind": "TEL",
+  "kindJa": "電話",
+  "net": "DIRECT",
+  "desc": "Direct: +1 (972) 408-5796",
+  "descJa": "電話：+1 (972) 408-5796",
+  "ext": false
+ },
+ {
+  "title": "SoundCloud",
+  "year": "♪",
+  "val": "/knd2",
+  "href": "https://on.soundcloud.com/dwBfF8ncvJ6WsNzp7",
+  "act": [
+   "Open SoundCloud",
+   "SoundCloudを開く"
+  ],
+  "kind": "MUSIC",
+  "kindJa": "音楽",
+  "net": "SOUNDCLOUD",
+  "desc": "SoundCloud: /knd2",
+  "descJa": "SoundCloud：/knd2",
+  "ext": true
+ },
+ {
+  "title": "Bandcamp",
+  "year": "◈",
+  "val": "knd33xo",
+  "href": "https://knd33xo.bandcamp.com/album/alabaster-the-bastard-son",
+  "act": [
+   "Open Bandcamp",
+   "Bandcampを開く"
+  ],
+  "kind": "MUSIC",
+  "kindJa": "音楽",
+  "net": "BANDCAMP",
+  "desc": "Bandcamp: knd33xo",
+  "descJa": "Bandcamp：knd33xo",
+  "ext": true
+ },
+ {
+  "title": "GitHub",
+  "year": "◇",
+  "val": "@saiweekend",
+  "href": "https://github.com/saiweekend",
+  "act": [
+   "Open GitHub",
+   "GitHubを開く"
+  ],
+  "kind": "CODE",
+  "kindJa": "コード",
+  "net": "GITHUB",
+  "desc": "GitHub: @saiweekend",
+  "descJa": "GitHub：@saiweekend",
+  "ext": true
+ },
+ {
+  "title": "LinkedIn",
+  "year": "◎",
+  "val": "C. Sai Hallie",
+  "href": "https://www.linkedin.com/in/c-sai-hallie-1a1425195/",
+  "act": [
+   "Open LinkedIn",
+   "LinkedInを開く"
+  ],
+  "kind": "WORK",
+  "kindJa": "仕事",
+  "net": "LINKEDIN",
+  "desc": "LinkedIn: C. Sai Hallie",
+  "descJa": "LinkedIn：C. Sai Hallie",
+  "ext": true
+ },
+ {
+  "title": "Instagram",
+  "year": "◐",
+  "val": "@saiweekend",
+  "href": "https://instagram.com/saiweekend",
+  "act": [
+   "Open Instagram",
+   "Instagramを開く"
+  ],
+  "kind": "ART",
+  "kindJa": "アート",
+  "net": "INSTAGRAM",
+  "desc": "Instagram: @saiweekend",
+  "descJa": "Instagram：@saiweekend",
+  "ext": true
+ },
+ {
+  "title": "Patreon",
+  "year": "◑",
+  "val": "knd33xo",
+  "href": "https://www.patreon.com/c/knd33xo",
+  "act": [
+   "Open Patreon",
+   "Patreonを開く"
+  ],
+  "kind": "SUPPORT",
+  "kindJa": "サポート",
+  "net": "PATREON",
+  "desc": "Patreon: knd33xo",
+  "descJa": "Patreon：knd33xo",
+  "ext": true
+ },
+ {
+  "title": "Resume",
+  "titleJa": "履歴書",
+  "year": "▤",
+  "net": "RESUME",
+  "kind": "DOCUMENT · PDF",
+  "kindJa": "書類 · PDF",
+  "val": "Sai_Hallie_Resume.pdf",
+  "href": "/assets/pdf/Sai_Hallie_Resume.pdf",
+  "act": [
+   "Download resume",
+   "履歴書をダウンロード"
+  ],
+  "download": true,
+  "desc": "Download my resume (PDF).",
+  "descJa": "履歴書（PDF）をダウンロード。"
+ }
+],
+  stage(e, { T, esc }) {
+    if (e.bio) {
+      const body = e.bio.map(p => `<p>${esc(T(p[0], p[1]))}</p>`).join("") +
+        `<p class="code-cap"><em>${esc(T("[ Every step forward is one towards progress ] - #3A", "[ 一歩一歩が、前進への一歩 ] - #3A"))}</em></p>`;
+      return `<div class="proj"><figure class="proj-art portrait"><img src="${esc(e.img)}" alt="C. Sai Hallie" loading="lazy"><figcaption>Unit CSH-01 // Verified</figcaption></figure><div class="proj-body">${body}</div></div>`;
+    }
+    const attrs = e.download ? " download" : e.ext ? ' target="_blank" rel="noopener"' : "";
+    const others = window.NIER_PAGE.entries.filter(x => x.href && x !== e).map(x =>
+      `<a class="ch-mini" href="${esc(x.href)}"${x.download ? " download" : x.ext ? ' target="_blank" rel="noopener"' : ""}><span aria-hidden="true">${esc(x.year)}</span>${esc(T(x.title, x.titleJa || x.title))}</a>`).join("");
+    return `<div class="channel"><span class="ch-icon" aria-hidden="true">${esc(e.year)}</span><div class="ch-text"><span class="ch-lbl">${esc(T(e.title, e.titleJa || e.title))}</span>` +
+      `<a class="ch-val" href="${esc(e.href)}"${attrs}>${esc(e.val)}</a></div></div>` +
+      `<div class="proj-actions"><a class="btn primary" href="${esc(e.href)}"${attrs}>${esc(T(e.act[0], e.act[1]))}${e.ext ? " ↗" : ""}</a></div>` +
+      `<div class="ch-all"><span class="foot-h">${T("All channels", "すべての連絡先")}</span><div class="ch-grid">${others}</div></div>`;
+  },
+};
+</script>
+<script src="/src/nier.js"></script>
 </body>
 </html>
