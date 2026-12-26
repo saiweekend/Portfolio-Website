@@ -72,10 +72,10 @@
 
     <div class="right">
       <section class="panel" aria-live="polite">
-        <span class="net" id="pNet" aria-hidden="true">NET INSPECT_TOOLKIT</span>
+        <span class="net" id="pNet" aria-hidden="true">NET SURFACE_AUDIO</span>
         <div class="panel-head">
-          <h2 id="pTitle">Item Inspect System</h2>
-          <span class="kind" id="pKind">TOOLS · UNREAL 5.6 C++</span>
+          <h2 id="pTitle">Surface Audio System</h2>
+          <span class="kind" id="pKind">AUDIO · UNREAL 5.7 C++ · WWISE</span>
         </div>
         <div class="stage" id="stage"></div>
       </section>
@@ -111,7 +111,7 @@
   <div class="help">
     <div class="rule" aria-hidden="true"></div>
     <div class="help-row">
-      <span class="desc" id="desc">Resident Evil–style item inspection, ported from Blueprints to a C++ plugin.</span>
+      <span class="desc" id="desc">Footsteps that follow the ground: nine surfaces, one C++ component, Wwise switches.</span>
       <span class="keys" aria-hidden="true">
         <span><kbd>↑↓</kbd><span data-en="Select" data-ja="選択">Select</span></span>
         <span><kbd>Enter</kbd><span data-en="Open" data-ja="開く">Open</span></span>
@@ -158,6 +158,57 @@
 window.NIER_PAGE = {
   intro: false,
   entries: [
+ {
+  "group": "Audio Systems · C++",
+  "groupJa": "オーディオシステム · C++",
+  "_g": "Audio",
+  "title": "Surface Audio System",
+  "titleJa": "サーフェスオーディオシステム",
+  "year": "WWISE",
+  "net": "SURFACE_AUDIO",
+  "kind": "AUDIO · UNREAL 5.7 C++ · WWISE",
+  "kindJa": "オーディオ · UNREAL 5.7 C++ · WWISE",
+  "desc": "Footsteps that follow the ground: nine surfaces, one C++ component, Wwise switches.",
+  "descJa": "地面に合わせて変わる足音：9種類のサーフェス、1つのC++コンポーネント、Wwiseのスイッチ。",
+  "mp4": "/assets/video/surface-audio-demo.mp4",
+  "poster": "/assets/video/surface-audio-poster.jpg",
+  "sound": true,
+  "body": [
+   [
+    "A modular footstep system in C++ for Unreal Engine 5.7 and Wwise. On every animation footstep, a component traces under the foot, reads the surface type from the physical material it hit, sets a Wwise switch and posts the event. Two environments and nine surfaces, and no level needs audio Blueprint work.",
+    "Unreal Engine 5.7とWwiseで作った、C++のモジュール式フットステップシステムです。アニメーションのステップごとに、コンポーネントが足元をトレースし、当たった物理マテリアルからサーフェスタイプを読み取り、Wwiseのスイッチを設定してイベントをポストします。2つの環境と9種類のサーフェスに対応し、どのレベルにもオーディオ用のBlueprintは必要ありません。"
+   ],
+   [
+    "The movement set's foley notifies already send gameplay tags, so walk, run, jump and land map straight to Wwise events. Water uses its own trace channel, so the character wades through it while the footsteps still hear water.",
+    "ムーブメントのフォーリー通知はすでにゲームプレイタグを送っているので、歩き・走り・ジャンプ・着地をそのままWwiseイベントに対応付けています。水には専用のトレースチャンネルを使い、キャラクターは水の中を歩きながら、足音は水として鳴ります。"
+   ]
+  ],
+  "stack": [
+   "C++",
+   "Unreal Engine 5.7",
+   "Wwise 2025.1",
+   "Physical Materials",
+   "Gameplay Tags"
+  ],
+  "mech": [
+   "Trace under the foot → physical material → surface type → Wwise switch, set before the event is posted",
+   "足元をトレース → 物理マテリアル → サーフェスタイプ → Wwiseスイッチ。イベントをポストする前に設定"
+  ],
+  "cap": [
+   "Set the switch, then post:",
+   "スイッチを設定してから、ポスト："
+  ],
+  "lang": "C++",
+  "code": "void UFootstepAudioComponent::PostOnSurface(UAkAudioEvent* Event, const FHitResult& Hit)\n{\n    // Physical Material -> Surface Type. No Physical Material gives SurfaceType_Default.\n    const EPhysicalSurface Surface = UPhysicalMaterial::DetermineSurfaceType(Hit.PhysMaterial.Get());\n\n    // The switch has to be set BEFORE the event is posted: the Switch Container reads\n    // this game object's current switch at the moment the event starts.\n    if (const UAkSwitchValue* Switch = SurfaceData->GetSwitchForSurface(Surface))\n    {\n        AkComponent->SetSwitch(Switch);\n    }\n    AkComponent->PostAkEvent(Event);\n}",
+  "demo": "/src/surface-audio.html",
+  "demoLabel": [
+   "Open project page",
+   "プロジェクトページを開く"
+  ],
+  "sameTab": true,
+  "source": "https://github.com/saiweekend/UE5.7.4_SR1",
+  "player": true
+ },
  {
   "group": "Tools & Systems · C++",
   "groupJa": "ツール・システム · C++",
@@ -548,7 +599,7 @@ window.NIER_PAGE = {
         ? `<div class="proj-video"><iframe src="https://www.youtube.com/embed/${e.video}" title="${esc(e.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div>`
         : `<div class="ph"><div class="mark" aria-hidden="true"></div><p>${T("The YouTube player loads here on saihallie.com.", "saihallie.comでは、ここにYouTubeのプレーヤーが表示されます。")}</p><a class="btn" href="https://www.youtube.com/watch?v=${e.video}" target="_blank" rel="noopener">${T("Open on YouTube", "YouTubeで開く")} ↗</a></div>`;
     }
-    if (e.mp4) body += `<div class="proj-video"><video controls muted playsinline preload="metadata" poster="${esc(e.poster)}"><source src="${esc(e.mp4)}" type="video/mp4"></video></div>`;
+    if (e.mp4) body += `<div class="proj-video"><video controls${e.sound ? "" : " muted"} playsinline preload="metadata" poster="${esc(e.poster)}"><source src="${esc(e.mp4)}" type="video/mp4"></video></div>`;
     (e.body || []).forEach(p => { body += `<p>${esc(tr(p))}</p>`; });
     if (e.bpmap) body += `<table class="bp-map"><thead><tr><th scope="col">Blueprint</th><th scope="col">C++</th></tr></thead><tbody>${e.bpmap.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}</tbody></table>`;
     if (e.stack) {

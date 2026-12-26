@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en" class="page-programming">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title data-en="C. Sai Hallie — Surface Audio" data-ja="C. サイ・ハリー — サーフェスオーディオ">C. Sai Hallie — Surface Audio</title>
+<meta name="description" content="Surface audio system by C. Sai Hallie: Unreal Engine 5.7 C++ and Wwise footsteps that follow the ground, in two maps.">
+<meta name="theme-color" content="#d6d1ba">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@300;400;500&family=Share+Tech+Mono&display=swap">
+<link rel="stylesheet" href="/dist/rodin.css">
+<link rel="stylesheet" href="/src/nier.css">
+<script>
+  try { if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("js-intro"); } catch (e) {}
+</script>
+<style>
+  .sa-gif { margin: 0; display: grid; gap: 6px; }
+  .sa-gif img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--ink); box-shadow: 6px 6px 0 var(--ghost); }
+  .sa-gif figcaption { display: flex; justify-content: space-between; gap: 10px; font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .08em; color: var(--ink-soft); }
+  .sa-gif figcaption a { color: inherit; }
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<div class="wrap">
+  <div class="strip">
+    <span class="who" data-en="C. Sai Hallie // Game Audio" data-ja="C. サイ・ハリー // ゲームオーディオ">C. Sai Hallie // Game Audio</span>
+    <span class="status">
+      <span class="loader" aria-hidden="true"><i style="--s:7px;--d:0s"></i><i style="--s:6px;--d:.1s"></i><i style="--s:5px;--d:.2s"></i><i style="--s:4px;--d:.3s"></i><i style="--s:3px;--d:.4s"></i></span>
+      <span class="online">CSH-AUDIO-01 <span data-en="Online" data-ja="オンライン">Online</span></span>
+      <button class="lang-toggle" id="lang" type="button" aria-label="日本語に切り替える"><span class="lang-option" data-lang="en">EN</span><span class="lang-sep" aria-hidden="true">/</span><span class="lang-option" data-lang="ja">日本語</span></button>
+    </span>
+  </div>
+
+  <div class="tabbar">
+    <div class="tabs-scroll">
+      <nav class="tabs" aria-label="Site sections" data-label-en="Site sections" data-label-ja="サイトメニュー">
+        <span class="hint-key" aria-hidden="true">Q</span>
+        <a class="tab" style="--i:0" href="/index.html"><span class="ic"></span><span data-en="Library" data-ja="ライブラリ">Library</span></a>
+        <a class="tab" style="--i:1" href="/src/programming.html" aria-current="page"><span class="ic"></span><span data-en="Programming" data-ja="プログラミング">Programming</span></a>
+        <a class="tab" style="--i:2" href="/src/art.html"><span class="ic"></span><span data-en="Artwork" data-ja="アート">Artwork</span></a>
+        <a class="tab" style="--i:3" href="/src/blog.html"><span class="ic"></span><span data-en="Journal" data-ja="ジャーナル">Journal</span></a>
+        <a class="tab" style="--i:4" href="/src/about.html"><span class="ic"></span><span data-en="Contact" data-ja="コンタクト">Contact</span></a>
+        <span class="hint-key" aria-hidden="true">E</span>
+      </nav>
+    </div>
+    <div class="rule" aria-hidden="true"></div>
+  </div>
+
+  <div class="title-row">
+    <h1 class="scramble" style="--fit:12.8" data-en="SURFACE AUDIO" data-ja="サーフェスオーディオ">SURFACE AUDIO</h1>
+    <span class="sub scramble" data-en="-Wwise · C++" data-ja="-Wwise · C++">-Wwise · C++</span>
+  </div>
+
+  <div class="main">
+    <div class="left">
+      <div class="menu">
+        <div class="cursor" id="cursor" aria-hidden="true">
+          <svg viewBox="0 0 34 16"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 4h8M0 12h8M24 8h6"/><path d="M8 1.5v13L24 8z" style="fill:var(--paper-hi)"/><path d="M10.2 4h3M10.2 12h3M11.7 10.5v3"/></g><circle cx="31.5" cy="8" r="2.2" style="fill:var(--accent)"/></svg>
+        </div>
+        <ul class="list" id="list" aria-label="Surface audio sections" data-label-en="Surface audio sections" data-label-ja="サーフェスオーディオの項目"></ul>
+      </div>
+      <div class="objective">
+        <span class="where">saihallie.com</span>
+        <span class="goal"><em data-en="[ Every step forward is one towards progress ] - #3A" data-ja="[ 一歩一歩が、前進への一歩 ] - #3A">[ Every step forward is one towards progress ] - #3A</em></span>
+        <p data-en="Unreal Engine 5.7 C++ · Wwise 2025.1. Footsteps that follow the ground, in two maps." data-ja="Unreal Engine 5.7 C++ · Wwise 2025.1。地面に合わせて変わる足音を、2つのマップで。">Unreal Engine 5.7 C++ · Wwise 2025.1. Footsteps that follow the ground, in two maps.</p>
+        <div class="links">
+          <a class="btn" href="/src/programming.html" data-en="← Programming" data-ja="← プログラミング">← Programming</a>
+          <a class="btn" href="https://github.com/saiweekend/UE5.7.4_SR1" target="_blank" rel="noopener" data-en="Source" data-ja="ソース">Source</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="right">
+      <section class="panel" aria-live="polite">
+        <span class="net" id="pNet" aria-hidden="true">NET SURFACE_AUDIO_DEMO</span>
+        <div class="panel-head">
+          <h2 id="pTitle">Full demo · sound on</h2>
+          <span class="kind" id="pKind">VIDEO · 1:24 · SOUND ON</span>
+        </div>
+        <div class="stage" id="stage"></div>
+      </section>
+      <svg class="schem" viewBox="0 0 520 190" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M20 58h34l4-6 6 12 6-12 6 12 6-12 4 6h40"/>
+          <path d="M20 112h34l4-6 6 12 6-12 6 12 6-12 4 6h40"/>
+          <path d="M126 46v100l70-50z"/>
+          <path d="M196 96h40M236 96v-70H104l4-6 6 12 6-12 6 12 6-12 4 6"/>
+          <path d="M116 26v32h10"/>
+          <path d="M100 112v34m-10 0h20m-15 5h10m-5 5h0"/>
+          <path d="M236 96h90v-48h40M326 96h40M326 96v48h40"/>
+          <rect x="370" y="30" width="54" height="138" rx="2"/>
+          <path d="M370 48h-4M370 96h-4M370 144h-4"/>
+        </g>
+        <g fill="currentColor">
+          <circle cx="236" cy="96" r="2.6"/><circle cx="326" cy="96" r="2.6"/><circle cx="20" cy="58" r="2.4"/><circle cx="20" cy="112" r="2.4"/>
+          <circle cx="386" cy="48" r="3" fill="none" stroke="currentColor"/><circle cx="408" cy="48" r="3" fill="none" stroke="currentColor"/>
+          <circle cx="386" cy="72" r="3" fill="none" stroke="currentColor"/><circle cx="408" cy="72" r="3" fill="none" stroke="currentColor"/>
+          <circle cx="386" cy="96" r="3" fill="none" stroke="currentColor"/><circle cx="408" cy="96" r="3" fill="none" stroke="currentColor"/>
+          <circle cx="386" cy="120" r="3" fill="none" stroke="currentColor"/><circle cx="408" cy="120" r="3" fill="none" stroke="currentColor"/>
+          <circle cx="386" cy="144" r="3" fill="none" stroke="currentColor"/><circle cx="408" cy="144" r="3" fill="none" stroke="currentColor"/>
+          <text x="20" y="50">AUDIO_IN L</text><text x="20" y="104">AUDIO_IN R</text>
+          <text x="133" y="71">−</text><text x="133" y="126">+</text><text x="150" y="20">FB 10K</text>
+          <text x="244" y="90">MIX_OUT</text><text x="397" y="22" text-anchor="middle">SKILLS</text><text x="397" y="182" text-anchor="middle">J1</text>
+          <text x="430" y="51">WWISE</text><text x="430" y="75">FMOD</text><text x="430" y="99">UE5</text><text x="430" y="123">C++</text><text x="430" y="147">C#</text>
+          <text x="330" y="44">SQL</text><text x="330" y="140">PYTHON</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="help">
+    <div class="rule" aria-hidden="true"></div>
+    <div class="help-row">
+      <span class="desc" id="desc">Both maps with the game audio. The readout shows the surface each step hit.</span>
+      <span class="keys" aria-hidden="true">
+        <span><kbd>↑↓</kbd><span data-en="Select" data-ja="選択">Select</span></span>
+        <span><kbd>Enter</kbd><span data-en="Open" data-ja="開く">Open</span></span>
+        <span><kbd>Q</kbd><kbd>E</kbd><span data-en="Switch tab" data-ja="タブ切替">Switch tab</span></span>
+      </span>
+    </div>
+  </div>
+</div>
+
+<footer class="foot">
+  <div class="rule" aria-hidden="true"></div>
+  <div class="foot-row">
+    <div class="foot-brand">
+      <span class="foot-name scramble" data-en="C. Sai Hallie // Game Audio" data-ja="C. サイ・ハリー // ゲームオーディオ">C. Sai Hallie // Game Audio</span>
+      <span class="foot-note scramble" data-en="Music · Sound design · Wwise · FMOD · C++" data-ja="音楽 · サウンドデザイン · Wwise · FMOD · C++">Music · Sound design · Wwise · FMOD · C++</span>
+    </div>
+    <nav class="foot-nav" aria-label="Footer" data-label-en="Footer" data-label-ja="フッター">
+      <span class="foot-h" data-en="Navigate" data-ja="ナビゲート">Navigate</span>
+      <ul>
+        <li><a href="/index.html"><span data-en="Library" data-ja="ライブラリ">Library</span></a></li>
+        <li><a href="/src/programming.html"><span data-en="Programming" data-ja="プログラミング">Programming</span></a></li>
+        <li><a href="/src/art.html"><span data-en="Artwork" data-ja="アート">Artwork</span></a></li>
+        <li><a href="/src/blog.html"><span data-en="Journal" data-ja="ジャーナル">Journal</span></a></li>
+        <li><a href="/src/about.html"><span data-en="Contact" data-ja="コンタクト">Contact</span></a></li>
+      </ul>
+    </nav>
+    <div class="foot-social">
+      <span class="foot-h" data-en="Elsewhere" data-ja="リンク">Elsewhere</span>
+      <ul>
+        <li><a href="https://github.com/saiweekend" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/c-sai-hallie-1a1425195/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://on.soundcloud.com/dwBfF8ncvJ6WsNzp7" target="_blank" rel="noopener">SoundCloud</a></li>
+        <li><a href="https://instagram.com/saiweekend" target="_blank" rel="noopener">Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span class="scramble" data-en="Unit CSH-AUDIO-01 // 2026" data-ja="ユニット CSH-AUDIO-01 // 2026">Unit CSH-AUDIO-01 // 2026</span>
+    <span class="scramble">saihallie.com</span>
+  </div>
+</footer>
+
+<script>
+window.NIER_PAGE = {
+  intro: false,
+  entries: [
+ {
+  "group": "Demo",
+  "groupJa": "デモ",
+  "title": "Full demo · sound on",
+  "titleJa": "フルデモ · 音声あり",
+  "year": "VIDEO",
+  "yearJa": "映像",
+  "net": "SURFACE_AUDIO_DEMO",
+  "kind": "VIDEO · 1:24 · SOUND ON",
+  "kindJa": "映像 · 1:24 · 音声あり",
+  "desc": "Both maps with the game audio. The readout shows the surface each step hit.",
+  "descJa": "2つのマップをゲーム音声つきで。左下の表示は、各ステップが当たったサーフェスです。",
+  "video": "/assets/video/surface-audio-demo.mp4",
+  "poster": "/assets/video/surface-audio-poster.jpg",
+  "player": true,
+  "body": [
+   [
+    "Footsteps that follow the ground. The character runs through a forest (gravel, grass, a stream) and a canal town (stone and wooden walkways). No level has any audio Blueprint work. Each step finds its sound from the material under the foot.",
+    "地面に合わせて変わる足音です。キャラクターが森（砂利・草・小川）と運河の町（石と木の通路）を走ります。どのレベルにもオーディオ用のBlueprintは組んでいません。各ステップが、足元のマテリアルから鳴らす音を決めます。"
+   ],
+   [
+    "The readout in the corner comes from the editor log of this run, lined up with the audio. It shows what the system reported on each step.",
+    "左下の表示は、この録画時のエディタログを音声に合わせたものです。各ステップでシステムが実際に出した結果を表示しています。"
+   ]
+  ],
+  "chips": [
+   "Gravel",
+   "Grass",
+   "Water",
+   "Stone",
+   "Wood"
+  ],
+  "chipsLabel": [
+   "Surfaces heard",
+   "登場するサーフェス"
+  ]
+ },
+ {
+  "title": "Gravel → Grass",
+  "titleJa": "砂利 → 草",
+  "year": "GIF",
+  "net": "FOREST_PATH",
+  "kind": "GIF · FOREST",
+  "kindJa": "GIF · 森",
+  "desc": "The forest path: the switch changes from gravel to grass as the path runs into the ferns.",
+  "descJa": "森の小道：道がシダの中に入ると、スイッチが砂利から草に切り替わります。",
+  "gif": "forest-gravel-grass",
+  "where": [
+   "Forest · Frostscape",
+   "森 · Frostscape"
+  ],
+  "chips": [
+   "Gravel",
+   "Grass"
+  ],
+  "body": [
+   [
+    "Both surfaces are on one landscape. The trace reads the physical material under each foot, so the sound changes on the step where the ground changes. No trigger volume is needed.",
+    "どちらのサーフェスも同じランドスケープ上にあります。トレースが足ごとに物理マテリアルを読むので、地面が変わったステップで音が変わります。トリガーボリュームは使っていません。"
+   ]
+  ]
+ },
+ {
+  "title": "Into the stream",
+  "titleJa": "小川に入る",
+  "year": "GIF",
+  "net": "FOREST_STREAM_IN",
+  "kind": "GIF · FOREST",
+  "kindJa": "GIF · 森",
+  "desc": "Grass to water. The water plane only blocks the footstep trace, so the character wades in.",
+  "descJa": "草から水へ。水面はフットステップのトレースだけをブロックするので、キャラクターは水の中に入っていきます。",
+  "gif": "forest-into-stream",
+  "where": [
+   "Forest · Frostscape",
+   "森 · Frostscape"
+  ],
+  "chips": [
+   "Gravel",
+   "Grass",
+   "Water"
+  ],
+  "body": [
+   [
+    "The water is a flat plane above the riverbed. If it blocked the character, it would stand on top of the water. If it blocked nothing, the trace would hit the riverbed and play gravel. A custom Footstep trace channel fixes both problems: only the footstep trace stops at the surface.",
+    "水は川底の上にある平らなプレーンです。キャラクターをブロックすると水の上に立ってしまいます。何もブロックしないと、トレースが川底に当たって砂利の音が鳴ります。専用の「Footstep」トレースチャンネルで両方を解決しました。水面で止まるのはフットステップのトレースだけです。"
+   ]
+  ]
+ },
+ {
+  "title": "Wading",
+  "titleJa": "水の中を歩く",
+  "year": "GIF",
+  "net": "FOREST_STREAM",
+  "kind": "GIF · FOREST",
+  "kindJa": "GIF · 森",
+  "desc": "Every step in the stream is water: the trace hits the surface, not the riverbed under it.",
+  "descJa": "小川の中のステップはすべて水：トレースは川底ではなく水面に当たります。",
+  "gif": "forest-stream",
+  "where": [
+   "Forest · Frostscape",
+   "森 · Frostscape"
+  ],
+  "chips": [
+   "Water"
+  ],
+  "body": [
+   [
+    "Foot placement and the camera ignore the water, so the legs go below the surface and the camera doesn't snap to it. The audio still hears water.",
+    "足の接地処理とカメラは水を無視するので、足は水面より下に入り、カメラも水面に吸い付きません。それでも音は水として判定されます。"
+   ]
+  ]
+ },
+ {
+  "title": "Stone ↔ Wood",
+  "titleJa": "石 ↔ 木",
+  "year": "GIF",
+  "net": "CANAL_WALKWAY",
+  "kind": "GIF · CANAL",
+  "kindJa": "GIF · 運河",
+  "desc": "A canal walkway with wooden planks over stone. The complex trace picks the material under the foot.",
+  "descJa": "石の上に木の板を渡した運河の通路。コンプレックストレースが足元のマテリアルを選びます。",
+  "gif": "canal-stone-wood",
+  "where": [
+   "Canal · Asian Canal Environment",
+   "運河 · Asian Canal Environment"
+  ],
+  "chips": [
+   "Stone",
+   "Wood"
+  ],
+  "body": [
+   [
+    "Many meshes in this pack use several materials. With a complex trace, the hit gives the material of the exact triangle under the foot, so one bridge can play wood and stone.",
+    "このパックのメッシュの多くは、複数のマテリアルを使っています。コンプレックストレースなら足元の三角形のマテリアルが返るので、1つの橋で木と石の両方を鳴らせます。"
+   ]
+  ]
+ },
+ {
+  "title": "Stone stairs",
+  "titleJa": "石の階段",
+  "year": "GIF",
+  "net": "CANAL_STAIRS",
+  "kind": "GIF · CANAL",
+  "kindJa": "GIF · 運河",
+  "desc": "A second map with the same component and data asset. The only setup was physical materials.",
+  "descJa": "同じコンポーネントとデータアセットで2つ目のマップ。必要だった設定は物理マテリアルだけです。",
+  "gif": "canal-stairs",
+  "where": [
+   "Canal · Asian Canal Environment",
+   "運河 · Asian Canal Environment"
+  ],
+  "chips": [
+   "Stone"
+  ],
+  "body": [
+   [
+    "Bringing in the second environment meant adding the PM_ physical materials to its materials. No code changed and nothing was added to the level.",
+    "2つ目の環境で必要だったのは、マテリアルにPM_物理マテリアルを割り当てることだけです。コードの変更もレベルへの追加もありません。"
+   ]
+  ]
+ },
+ {
+  "group": "System",
+  "groupJa": "システム",
+  "title": "Signal chain",
+  "titleJa": "シグナルチェーン",
+  "year": "C++",
+  "net": "SIGNAL_CHAIN",
+  "kind": "SYSTEM · OVERVIEW",
+  "kindJa": "システム · 概要",
+  "desc": "Material → physical material → surface type → Wwise switch → Switch Container.",
+  "descJa": "マテリアル → 物理マテリアル → サーフェスタイプ → Wwiseスイッチ → スイッチコンテナ。",
+  "body": [
+   [
+    "Unreal already tags every material with a physical material, and every physical material with a surface type. The system reads that data instead of adding its own, so sound designers and level artists work in tools they already use.",
+    "Unrealでは、マテリアルに物理マテリアルが、物理マテリアルにサーフェスタイプが設定されています。このシステムは独自のデータを足さずにそれを読むので、サウンドデザイナーもレベルアーティストも普段のツールのまま作業できます。"
+   ]
+  ],
+  "table": {
+   "head": [
+    [
+     "Step",
+     "ステップ"
+    ],
+    [
+     "Where it lives",
+     "場所"
+    ]
+   ],
+   "rows": [
+    [
+     "Material",
+     "PM_Water, PM_Gravel, … (9 physical materials)"
+    ],
+    [
+     "Physical material",
+     "Surface Type: Project Settings › Physics"
+    ],
+    [
+     "Surface type",
+     "USurfaceAudioData › UAkSwitchValue"
+    ],
+    [
+     "Switch value",
+     "MaterialSwitchGroup, set on the character's Ak game object"
+    ],
+    [
+     "Event",
+     "Player_Running › Switch Container plays the matching child"
+    ]
+   ]
+  },
+  "chips": [
+   "C++",
+   "Unreal Engine 5.7",
+   "Wwise 2025.1",
+   "Physical Materials",
+   "Gameplay Tags"
+  ],
+  "chipsLabel": [
+   "Stack",
+   "技術スタック"
+  ]
+ },
+ {
+  "title": "FootstepAudioComponent",
+  "year": "C++",
+  "net": "FOOTSTEP_AUDIO_COMPONENT",
+  "kind": "C++ · ACTOR COMPONENT",
+  "kindJa": "C++ · アクターコンポーネント",
+  "desc": "Trace under the foot, set the surface switch, then post the event.",
+  "descJa": "足元をトレースし、サーフェスのスイッチを設定してから、イベントをポスト。",
+  "body": [
+   [
+    "One component on the character. On a step it traces down from the foot bone (or the bottom of the capsule), chooses walk or run from ground speed, and posts on the character's Ak component. It never ticks. Animation drives it.",
+    "キャラクターに付けるコンポーネントは1つだけです。ステップのたびに足のボーン（なければカプセルの底）から下へトレースし、地面での速度から歩き・走りを選び、キャラクターのAkコンポーネントでポストします。Tickは使わず、アニメーションから呼ばれます。"
+   ],
+   [
+    "The order matters: the switch is set first, because the Switch Container reads the game object's switch at the moment the event starts.",
+    "順番が大事です。スイッチコンテナはイベントが始まった瞬間のゲームオブジェクトのスイッチを読むので、先にスイッチを設定します。"
+   ]
+  ],
+  "cap": [
+   "Set the switch, then post:",
+   "スイッチを設定してから、ポスト："
+  ],
+  "code": "void UFootstepAudioComponent::PostOnSurface(UAkAudioEvent* Event, const FHitResult& Hit)\n{\n    // Physical Material -> Surface Type. No Physical Material gives SurfaceType_Default.\n    const EPhysicalSurface Surface = UPhysicalMaterial::DetermineSurfaceType(Hit.PhysMaterial.Get());\n\n    // The switch has to be set BEFORE the event is posted: the Switch Container reads\n    // this game object's current switch at the moment the event starts.\n    if (const UAkSwitchValue* Switch = SurfaceData->GetSwitchForSurface(Surface))\n    {\n        AkComponent->SetSwitch(Switch);\n    }\n    AkComponent->PostAkEvent(Event);\n}"
+ },
+ {
+  "title": "SurfaceAudioData",
+  "year": "C++",
+  "net": "SURFACE_AUDIO_DATA",
+  "kind": "C++ · DATA ASSET",
+  "kindJa": "C++ · データアセット",
+  "desc": "All the mapping is data: adding a surface is one new row, with no code change.",
+  "descJa": "対応付けはすべてデータ。サーフェスを追加するときは行を1つ増やすだけで、コードの変更はありません。",
+  "body": [
+   [
+    "A primary data asset maps each surface type to a switch in MaterialSwitchGroup, with a fallback for meshes that have no physical material. It also holds the walk and run events, the foley tag map, and the outfit layer (cloth, leather, metal) that plays on top of every step.",
+    "プライマリデータアセットが、各サーフェスタイプをMaterialSwitchGroupのスイッチに対応付けます。物理マテリアルのないメッシュ用のフォールバックもあります。歩き・走りのイベント、フォーリータグの対応表、すべてのステップに重なる衣装レイヤー（布・革・金属）もここで持ちます。"
+   ]
+  ],
+  "chips": [
+   "Grass",
+   "Gravel",
+   "Stone",
+   "Cobble",
+   "Wood",
+   "Water",
+   "Dirt",
+   "Carpet",
+   "Snow"
+  ],
+  "chipsLabel": [
+   "Surfaces",
+   "サーフェス"
+  ],
+  "cap": [
+   "From SurfaceAudioData.h:",
+   "SurfaceAudioData.hより："
+  ],
+  "code": "/** Physical Surface (Project Settings > Physics) -> MaterialSwitchGroup switch */\nUPROPERTY(EditAnywhere, BlueprintReadOnly, Category = \"Surfaces\")\nTMap<TEnumAsByte<EPhysicalSurface>, TObjectPtr<UAkSwitchValue>> SurfaceSwitches;\n\n/** Used when a mesh has no Physical Material, or its surface has no row above */\nUPROPERTY(EditAnywhere, BlueprintReadOnly, Category = \"Surfaces\")\nTObjectPtr<UAkSwitchValue> FallbackSwitch;\n\n/** Animation foley tag (e.g. Foley.Event.Walk, Foley.Event.Land) -> Wwise event */\nUPROPERTY(EditAnywhere, BlueprintReadOnly, Category = \"Events\")\nTMap<FGameplayTag, TObjectPtr<UAkAudioEvent>> FoleyEvents;"
+ },
+ {
+  "title": "Animation → Wwise",
+  "titleJa": "アニメーション → Wwise",
+  "year": "TAGS",
+  "yearJa": "タグ",
+  "net": "FOLEY_TAGS",
+  "kind": "C++ · GAMEPLAY TAGS",
+  "kindJa": "C++ · ゲームプレイタグ",
+  "desc": "The movement set's foley notifies already send gameplay tags, and each tag maps to a Wwise event.",
+  "descJa": "ムーブメントのフォーリー通知はすでにゲームプレイタグを送っているので、タグごとにWwiseイベントを対応付けました。",
+  "body": [
+   [
+    "Movement and animation come from Epic's Game Animation Sample, which places foley notifies with gameplay tags on its animations. I added one call to its notify, so every existing walk, run, jump and land notify now plays through this system.",
+    "移動とアニメーションはEpicのGame Animation Sampleを使っています。アニメーションには、ゲームプレイタグ付きのフォーリー通知が入っています。その通知に呼び出しを1つ追加しただけで、既存の歩き・走り・ジャンプ・着地の通知がすべてこのシステムで鳴るようになりました。"
+   ]
+  ],
+  "table": {
+   "head": [
+    [
+     "Foley tag",
+     "フォーリータグ"
+    ],
+    [
+     "Wwise event",
+     "Wwiseイベント"
+    ]
+   ],
+   "rows": [
+    [
+     "Walk, WalkBackwds",
+     "Player_Walking"
+    ],
+    [
+     "Run, RunStrafe, RunBackwds",
+     "Player_Running"
+    ],
+    [
+     "Jump",
+     "Player_Jumping"
+    ],
+    [
+     "Land",
+     "Player_Landing"
+    ],
+    [
+     "Scuff, Handplant, Slide …",
+     "no row: skipped and logged"
+    ]
+   ]
+  },
+  "cap": [
+   "PlayFoleyEvent:",
+   "PlayFoleyEvent："
+  ],
+  "code": "// Which Wwise event does this tag play? Tags without a row (for example scuffs) are skipped.\nconst TObjectPtr<UAkAudioEvent>* Mapped = SurfaceData->FoleyEvents.Find(FoleyEvent);\nif (!Mapped || !*Mapped)\n{\n    return;\n}\n\n// On the ground: set the surface switch first. In the air (a jump take-off): play it anyway.\nFHitResult Hit;\nif (FindGround(FootBone, Hit))\n{\n    PostOnSurface(Mapped->Get(), Hit);\n}\nelse\n{\n    AkComponent->PostAkEvent(Mapped->Get());\n}"
+ },
+ {
+  "title": "Water & the trace",
+  "titleJa": "水とトレース",
+  "year": "C++",
+  "net": "FOOTSTEP_TRACE_CHANNEL",
+  "kind": "C++ · COLLISION",
+  "kindJa": "C++ · コリジョン",
+  "desc": "A custom trace channel for surfaces you hear but don't stand on.",
+  "descJa": "「立たないけれど音は鳴る」サーフェスのための専用トレースチャンネル。",
+  "body": [
+   [
+    "Water is the case that breaks a plain Visibility trace. The footstep trace runs on its own channel instead, and the channel is editable per character. The water plane blocks only that channel.",
+    "普通のVisibilityトレースでは、水がうまくいきません。そこでフットステップのトレースを専用チャンネルで行い、チャンネルはキャラクターごとに変更できるようにしました。水のプレーンがブロックするのはそのチャンネルだけです。"
+   ]
+  ],
+  "table": {
+   "head": [
+    [
+     "Water plane collision",
+     "水のコリジョン"
+    ],
+    [
+     "Response",
+     "設定"
+    ]
+   ],
+   "rows": [
+    [
+     "Collision enabled",
+     "Query Only"
+    ],
+    [
+     "Footstep",
+     "Block"
+    ],
+    [
+     "Visibility · Camera · Pawn",
+     "Ignore"
+    ]
+   ]
+  },
+  "cap": [
+   "The trace, then the channel:",
+   "トレースと、チャンネルの定義："
+  ],
+  "code": "const FVector Start = FootLocation + FVector(0.f, 0.f, TraceStartHeight);\nconst FVector End = FootLocation - FVector(0.f, 0.f, TraceDepth);\n\n// bTraceComplex = true traces the real triangles, so a mesh that uses both a wood and a\n// stone material returns the material at the exact spot the foot landed.\nFCollisionQueryParams Params(SCENE_QUERY_STAT(FootstepTrace), /*bTraceComplex*/ true, GetOwner());\nParams.bReturnPhysicalMaterial = true;   // without this, OutHit.PhysMaterial is always empty\n\nreturn GetWorld()->LineTraceSingleByChannel(OutHit, Start, End, TraceChannel, Params);\n\n; Config/DefaultEngine.ini: a trace channel only the footstep trace uses\n+DefaultChannelResponses=(Channel=ECC_GameTraceChannel1,DefaultResponse=ECR_Block,\n    bTraceType=True,bStaticObject=False,Name=\"Footstep\")"
+ },
+ {
+  "title": "Wwise project",
+  "titleJa": "Wwiseプロジェクト",
+  "year": "WWISE",
+  "net": "WWISE_PROJECT",
+  "kind": "WWISE 2025.1",
+  "kindJa": "WWISE 2025.1",
+  "desc": "One switch group shared by footsteps and impacts, and an outfit layer on every step.",
+  "descJa": "足音と衝撃音で共有する1つのスイッチグループと、すべてのステップに重なる衣装レイヤー。",
+  "body": [
+   [
+    "The walk and run events play Switch Containers driven by MaterialSwitchGroup. The impact container uses the same switch group, so a future impact component can reuse the whole surface pipeline, and an Impact_Strength RTPC sets its volume.",
+    "歩き・走りのイベントは、MaterialSwitchGroupで切り替わるスイッチコンテナを再生します。衝撃音のコンテナも同じスイッチグループを使うので、今後作る衝撃音コンポーネントでもサーフェスの仕組みをそのまま使えます。音量はImpact_StrengthのRTPCで変わります。"
+   ]
+  ],
+  "table": {
+   "head": [
+    [
+     "Wwise object",
+     "Wwiseオブジェクト"
+    ],
+    [
+     "Role",
+     "役割"
+    ]
+   ],
+   "rows": [
+    [
+     "MaterialSwitchGroup",
+     "9 surfaces, set from C++ on each step"
+    ],
+    [
+     "Player_Walking / Player_Running",
+     "Switch Containers by surface"
+    ],
+    [
+     "Outfit_Locomotion",
+     "Cloth / Leather / Metals layer"
+    ],
+    [
+     "Player_Jumping / Player_Landing",
+     "Jump take-off and landing"
+    ],
+    [
+     "Impact_Switch_Container",
+     "Same switch group, Impact_Strength RTPC"
+    ]
+   ]
+  }
+ },
+ {
+  "group": "Source",
+  "groupJa": "ソース",
+  "title": "Source & credits",
+  "titleJa": "ソース・クレジット",
+  "year": "GIT",
+  "net": "SOURCE",
+  "kind": "GITHUB · PLAIN GIT",
+  "kindJa": "GITHUB · GIT",
+  "desc": "The C++, config, data assets and Wwise project are on GitHub. The licensed packs are not included.",
+  "descJa": "C++、設定、データアセット、WwiseプロジェクトはGitHubにあります。ライセンス素材は含みません。",
+  "body": [
+   [
+    "The repo has the Unreal project's source, config and my own audio assets, plus the Wwise project's work units. The environments and the Game Animation Sample are licensed from Fab and can't be redistributed, so the README explains how to add them back.",
+    "リポジトリには、Unrealプロジェクトのソース・設定・自作のオーディオアセットと、Wwiseプロジェクトのワークユニットが入っています。環境とGame Animation SampleはFabのライセンス素材で再配布できないため、追加方法をREADMEに書いています。"
+   ],
+   [
+    "Environments: Frostscape by CropCraft Studios and Asian Canal Environment by Leartes Studios. Character and animation: Epic Games' Game Animation Sample. Code, sound design and Wwise project: me.",
+    "環境：CropCraft Studiosの「Frostscape」、Leartes Studiosの「Asian Canal Environment」。キャラクターとアニメーション：Epic Gamesの「Game Animation Sample」。コード、サウンドデザイン、Wwiseプロジェクト：本人。"
+   ]
+  ],
+  "source": "https://github.com/saiweekend/UE5.7.4_SR1",
+  "back": true
+ }
+],
+  stage(e, { T, esc }) {
+    const tr = p => T(p[0], p[1]);
+    let body = "";
+    if (e.video) body += `<div class="proj-video"><video controls playsinline preload="metadata" poster="${esc(e.poster)}"><source src="${esc(e.video)}" type="video/mp4"></video></div>`;
+    if (e.gif) body += `<figure class="sa-gif"><picture><source srcset="${"/assets/img/programming/surface-audio/"}${esc(e.gif)}.jpg" media="(prefers-reduced-motion: reduce)"><img src="${"/assets/img/programming/surface-audio/"}${esc(e.gif)}.gif" width="560" height="315" alt="${esc(T(e.title, e.titleJa || e.title))}"></picture>` +
+      `<figcaption><span>${esc(tr(e.where))}</span><a href="${"/assets/img/programming/surface-audio/"}${esc(e.gif)}.gif" target="_blank" rel="noopener">GIF ↗</a></figcaption></figure>`;
+    (e.body || []).forEach(p => { body += `<p>${esc(tr(p))}</p>`; });
+    if (e.table) body += `<table class="bp-map"><thead><tr>${e.table.head.map(h => `<th scope="col">${esc(tr(h))}</th>`).join("")}</tr></thead><tbody>${e.table.rows.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}</tbody></table>`;
+    if (e.chips) body += `<dl class="proj-meta"><dt>${esc(tr(e.chipsLabel || ["Surfaces in this clip", "このクリップのサーフェス"]))}</dt><dd><div class="chips">${e.chips.map(s => `<span class="chip">${esc(s)}</span>`).join("")}</div></dd></dl>`;
+    if (e.code) body += `<p class="code-cap">${esc(tr(e.cap))}</p><pre class="code" data-lang="C++">${esc(e.code)}</pre>`;
+    if (e.source || e.back) body += `<div class="proj-actions">` +
+      (e.source ? `<a class="btn primary" href="${esc(e.source)}" target="_blank" rel="noopener">${T("View source", "ソースを見る")} ↗</a>` : "") +
+      (e.back ? `<a class="btn" href="/src/programming.html">${T("Back to Programming", "プログラミングに戻る")}</a>` : "") + `</div>`;
+    body += `<div class="sig">エンドオブソロウ | Signed 33xo.</div>`;
+    return `<div class="proj solo"><div class="proj-body">${body}</div></div>`;
+  },
+};
+</script>
+<script src="/src/nier.js"></script>
+</body>
+</html>
